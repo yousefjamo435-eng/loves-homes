@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="استعرض باقات إقامة منازل محبة — الفاخرة، والكلاسيكية، والإقامة النهارية — بالإضافة إلى خيارات مخصصة للكلاب ذات المتطلبات الخاصة في هونغ كونغ." />
+    <title>الباقات | فندق منازل محبة للكلاب · هونغ كونغ</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .packages-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201, 168, 76, 0.18), transparent 60%),
+                linear-gradient(160deg, #0d1117, #131820);
+        }
+
+        .pkg-comparison {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-l);
+            align-items: start;
+        }
+
+        @media (max-width: 860px) {
+            .pkg-comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pkg-full {
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-l);
+            overflow: hidden;
+            transition: transform var(--trans), box-shadow var(--trans);
+        }
+
+        .pkg-full:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .pkg-full.featured {
+            border-color: var(--clr-gold);
+            box-shadow: var(--shadow-gold);
+            transform: scale(1.02);
+        }
+
+        .pkg-full.featured:hover {
+            transform: scale(1.02) translateY(-6px);
+        }
+
+        .pkg-header {
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(201, 168, 76, 0.12), rgba(201, 168, 76, 0.04));
+            border-bottom: 1px solid var(--clr-border);
+        }
+
+        .pkg-emoji {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .pkg-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--clr-gold);
+        }
+
+        .pkg-subtitle {
+            font-size: 0.85rem;
+            color: var(--clr-text-muted);
+            margin-top: 0.3rem;
+        }
+
+        .pkg-body {
+            padding: 1.8rem;
+        }
+
+        .pkg-feature-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--clr-text-muted);
+            margin-bottom: 0.8rem;
+            margin-top: 1.2rem;
+        }
+
+        .pkg-feature-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .pkg-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            padding: 0.45rem 0;
+            font-size: 0.9rem;
+            color: var(--clr-text-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .pkg-chip {
+            color: var(--clr-gold);
+            font-size: 0.65rem;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .pkg-cta {
+            padding: 1.5rem;
+            border-top: 1px solid var(--clr-border);
+        }
+
+        /* Custom package */
+        .custom-pkg {
+            border-radius: var(--radius-l);
+            background: linear-gradient(135deg, rgba(201, 168, 76, 0.1), rgba(58, 123, 213, 0.08));
+            border: 1px solid var(--clr-border);
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .custom-pkg h3 {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .custom-pkg p {
+            color: var(--clr-text-muted);
+            max-width: 560px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .custom-features {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .custom-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: var(--radius-xl);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--clr-border);
+            font-size: 0.85rem;
+            color: var(--clr-text-muted);
+        }
+
+        /* Comparison table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--space-l);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 0.9rem 1.2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--clr-border);
+            font-size: 0.9rem;
+        }
+
+        .comparison-table th {
+            font-family: var(--font-serif);
+            color: var(--clr-gold);
+            font-size: 1rem;
+            background: var(--clr-surface);
+        }
+
+        .comparison-table td:first-child {
+            text-align: left;
+            color: var(--clr-text-muted);
+            font-size: 0.85rem;
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(201, 168, 76, 0.04);
+        }
+
+        .check-yes {
+            color: #56d364;
+            font-size: 1.1rem;
+        }
+
+        .check-no {
+            color: #6b7280;
+        }
+
+        .check-partial {
+            color: var(--clr-gold);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+    <nav class="navbar" role="navigation" aria-label="التنقل الرئيسي">
+        <a class="nav-logo" href="index.html">
+            <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="about.html">من نحن</a></li>
+            <li><a href="facilities.html">المرافق</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="packages.html" class="active">الباقات</a></li>
+            <li><a href="gallery.html">المعرض</a></li>
+            <li><a href="advice.html">نصائح</a></li>
+            <li><a href="reviews.html">التقييمات</a></li>
+            <li><a href="location.html">الموقع</a></li>
+            <li><a href="contact.html" class="nav-cta">احجز الآن</a></li>
+        </ul>
+        <button class="hamburger" aria-label="تبديل القائمة"
+            aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="mobile-menu" role="dialog"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a
+            href="facilities.html">المرافق</a><a href="services.html">الخدمات</a><a
+            href="packages.html">الباقات</a><a href="gallery.html">المعرض</a><a href="advice.html">نصائح</a><a
+            href="reviews.html">التقييمات</a><a href="location.html">الموقع</a><a href="contact.html"
+            class="btn btn-primary mt-m">احجز الآن</a></div>
+
+    <main id="main-content" class="page-wrapper">
+        <section class="page-hero" aria-label="Packages hero">
+            <div class="packages-hero-bg" aria-hidden="true"></div>
+            <div style="position:relative;z-index:1;text-align:center;">
+                <div class="section-label">إقامات مصممة خصيصاً</div>
+                <h1 class="page-hero-title">اختر <em>باقتك</em></h1>
+                <p class="page-hero-sub">من مغامرات اليوم الواحد إلى الإقامات الفاخرة الممتدة — تم تصميم كل باقة لمنح كلبك العطلة التي يستحقها.</p>
+            </div>
+        </section>
+
+        <!-- Package Cards -->
+        <section class="section" id="packages" aria-labelledby="pkg-heading">
+            <div class="section-wide">
+                <div class="text-center mb-l" data-reveal>
+                    <div class="section-label">ما تتضمنه الباقات</div>
+                    <h2 class="section-heading" id="pkg-heading"><em>باقاتنا</em></h2>
+                </div>
+                <div class="pkg-comparison">
+                    <!-- Classic -->
+                    <article class="pkg-full" id="classic" data-reveal>
+                        <div class="pkg-header">
+                            <span class="pkg-emoji" aria-hidden="true">🎖️</span>
+                            <div class="pkg-title">الباقة الكلاسيكية</div>
+                            <div class="pkg-subtitle">أساسيات الراحة والرعاية</div>
+                        </div>
+                        <div class="pkg-body">
+                            <p class="pkg-feature-title">الأنشطة اليومية</p>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> 3 نزهات / أنشطة يومياً</div>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> دخول إلى منطقة اللعب الداخلية</div>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> في صالة استرخاء مخصصة</div>
+                            <p class="pkg-feature-title">الصحة والعناية</p>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> جلسة عناية ونظافة واحدة</div>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> فحص طبي يومي</div>
+                            <p class="pkg-feature-title">تحديثات</p>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> تحديثات بالصور كل يومين</div>
+                        </div>
+                        <div class="pkg-cta"><a href="contact.html?pkg=classic" class="btn btn-outline w-full">احجز الباقة الكلاسيكية</a></div>
+                    </article>
+
+                    <!-- Premium (الميزةd) -->
+                    <article class="pkg-full featured" id="premium" data-reveal data-delay="100">
+                        <div class="pkg-header"
+                            style="background:linear-gradient(135deg,rgba(201,168,76,0.22),rgba(201,168,76,0.08));">
+                            <span class="badge" style="margin-bottom:.5rem;">⭐ الأكثر شعبية</span>
+                            <span class="pkg-emoji" aria-hidden="true">👑</span>
+                            <div class="pkg-title">الباقة الفاخرة</div>
+                            <div class="pkg-subtitle">تجربة الرفاهية المطلقة</div>
+                        </div>
+                        <div class="pkg-body">
+                            <p class="pkg-feature-title">الأنشطة اليومية</p>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> 4 نزهات / أنشطة يومياً</div>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> دخول إلى حديقة عشبية خاصة</div>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> أولوية في جدولة الأنشطة</div>
+                            <p class="pkg-feature-title">تحديثات &amp; Communication</p>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> صور ومقاطع فيديو يومية</div>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> وصول مباشر للكاميرا</div>
+                            <p class="pkg-feature-title">المكافآت والإضافات</p>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> نظام مكافآت مخصص</div>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> وجبات خفيفة متفق عليها مع المالك</div>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> أولوية الوصول للطبيب البيطري</div>
+                        </div>
+                        <div class="pkg-cta"><a href="contact.html?pkg=premium" class="btn btn-primary w-full">احجز الباقة الفاخرة</a></div>
+                    </article>
+
+                    <!-- Day Stay -->
+                    <article class="pkg-full" id="day" data-reveal data-delay="200">
+                        <div class="pkg-header">
+                            <span class="pkg-emoji" aria-hidden="true">☀️</span>
+                            <div class="pkg-title">إقامة نهارية</div>
+                            <div class="pkg-subtitle">الملاذ النهاري المثالي</div>
+                        </div>
+                        <div class="pkg-body">
+                            <p class="pkg-feature-title">الأنشطة اليومية</p>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> نزهتان يومياً</div>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> دخول إلى منطقة اللعب الخارجية</div>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> مسار لياقة ورشاقة</div>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> حفرة الحفر الرملية</div>
+                            <p class="pkg-feature-title">مناسبة لـ</p>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> زيارات نهارية من 7 صباحاً إلى 7 مساءً</div>
+                            <div class="pkg-item"><span class="pkg-chip">✦</span> آباء الحيوانات الأليفة العاملين</div>
+                        </div>
+                        <div class="pkg-cta"><a href="contact.html?pkg=day" class="btn btn-outline w-full">احجز إقامة نهارية</a></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="section" style="background:var(--clr-bg-2);margin:0;" aria-labelledby="compare-heading">
+            <div class="section-wide">
+                <div class="text-center mb-l" data-reveal>
+                    <div class="section-label">جنباً إلى جنب</div>
+                    <h2 class="section-heading" id="compare-heading"><em>مقارنة</em> الباقات</h2>
+                </div>
+                <div style="overflow-x:auto;" data-reveal>
+                    <table class="comparison-table" aria-label="Package comparison table">
+                        <thead>
+                            <tr>
+                                <th scope="col">الميزة</th>
+                                <th scope="col">إقامة نهارية ☀️</th>
+                                <th scope="col">كلاسيكية 🎖️</th>
+                                <th scope="col">فاخرة 👑</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>نزهات يومية</td>
+                                <td class="check-partial">2x</td>
+                                <td class="check-partial">3x</td>
+                                <td class="check-yes">4x ✓</td>
+                            </tr>
+                            <tr>
+                                <td>منطقة لعب خارجية</td>
+                                <td class="check-yes">✓</td>
+                                <td class="check-yes">✓</td>
+                                <td class="check-yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>حديقة خاصة</td>
+                                <td class="check-no">—</td>
+                                <td class="check-no">—</td>
+                                <td class="check-yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>حظيرة لعب داخلية</td>
+                                <td class="check-no">—</td>
+                                <td class="check-yes">✓</td>
+                                <td class="check-yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>جلسة عناية</td>
+                                <td class="check-no">—</td>
+                                <td class="check-yes">✓</td>
+                                <td class="check-yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>مسار الرشاقة</td>
+                                <td class="check-yes">✓</td>
+                                <td class="check-yes">✓</td>
+                                <td class="check-yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Daily Photo تحديثات</td>
+                                <td class="check-no">—</td>
+                                <td class="check-partial">كل يومين</td>
+                                <td class="check-yes">يومياً ✓</td>
+                            </tr>
+                            <tr>
+                                <td>وصول مباشر للكاميرا</td>
+                                <td class="check-no">—</td>
+                                <td class="check-no">—</td>
+                                <td class="check-yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>مكافآت مخصصة</td>
+                                <td class="check-no">—</td>
+                                <td class="check-no">—</td>
+                                <td class="check-yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>أولوية وصول للطبيب البيطري</td>
+                                <td class="check-no">—</td>
+                                <td class="check-no">—</td>
+                                <td class="check-yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>إقامة ليلية</td>
+                                <td class="check-no">—</td>
+                                <td class="check-yes">✓</td>
+                                <td class="check-yes">✓</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Packages -->
+        <section class="section" aria-labelledby="custom-heading">
+            <div class="section-wide">
+                <div class="custom-pkg" data-reveal>
+                    <div style="font-size:3rem;margin-bottom:1rem;" aria-hidden="true">🎨</div>
+                    <h3 id="custom-heading">هل تحتاج شيئاً <em style="color:var(--clr-gold);">مخصصاً بالكامل؟</em></h3>
+                    <p>نحن نقدم باقات مخصصة بالكامل للكلاب التي لديها متطلبات خاصة، أو إقامات أطول، أو احتياجات غذائية، أو اعتبارات سلوكية، أو أي شيء بين ذلك. كل كلب فريد من نوعه — ونحن نعاملهم على هذا الأساس.</p>
+                    <div class="custom-features">
+                        <div class="custom-feature">🐶 وجبات غذائية خاصة</div>
+                        <div class="custom-feature">💊 إجراءات الأدوية المعقدة</div>
+                        <div class="custom-feature">🏥 رعاية التعافي بعد الجراحة</div>
+                        <div class="custom-feature">🐕 برامج الكلاب الكبيرة في السن</div>
+                        <div class="custom-feature">📅 إقامات طويلة الأمد ممتدة</div>
+                    </div>
+                    <a href="contact.html" class="btn btn-primary">ناقش باقة مخصصة</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-grid section-wide" style="max-width:1400px;margin:0 auto;">
+            <div class="footer-brand"><a class="nav-logo" href="index.html"
+                    style="margin-bottom:.8rem;display:inline-flex;">
+                    <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+                </a>
+                <p>فندق الكلاب الفاخر الرائد في هونغ كونغ.</p>
+                <div class="footer-socials"><a href="#" class="footer-social-btn" aria-label="Instagram">📸</a><a
+                        href="#" class="footer-social-btn" aria-label="Facebook">📘</a><a href="#"
+                        class="footer-social-btn" aria-label="WhatsApp">💬</a></div>
+            </div>
+            <div class="footer-col">
+                <h4>استكشف</h4>
+                <ul>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="facilities.html">المرافق</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="packages.html">الباقات</a></li>
+                    <li><a href="gallery.html">المعرض</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="advice.html">نصائح للحيوانات الأليفة</a></li>
+                    <li><a href="reviews.html">التقييمات</a></li>
+                    <li><a href="location.html">الموقع</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="tel:+85212345678">+852 1234 5678</a></li>
+                    <li><a href="mailto:hello@lovinghomes.hk">hello@lovinghomes.hk</a></li>
+                    <li><a href="location.html">ساي كونغ، هونغ كونغ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom section-wide" style="max-width:1400px;margin:0 auto;"><span>&copy; 2025 Loving Homes
+                Ltd.</span><span>صُنع بحب ❤️ من أجل الكلاب</span></div>
+    </footer>
+    <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+    <script src="main.js"></script>
+</body>
+
+</html>

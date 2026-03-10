@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="اقرأ ما يقوله آباء الحيوانات الأليفة عن فندق منازل محبة للكلاب في هونغ كونغ — تقييمات، وتصنيفات، وشهادات موثقة من عملاء سعداء." />
+    <title>التقييمات | فندق منازل محبة للكلاب · هونغ كونغ</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .reviews-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse 70% 50% at 60% 10%, rgba(201, 168, 76, 0.14), transparent 55%),
+                linear-gradient(160deg, #0d1117, #131820);
+        }
+
+        /* Rating Summary */
+        .rating-summary {
+            display: flex;
+            gap: var(--space-l);
+            align-items: center;
+            padding: var(--space-l);
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-l);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-l);
+        }
+
+        .rating-overall {
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .rating-score {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            color: var(--clr-gold);
+            line-height: 1;
+        }
+
+        .rating-stars {
+            font-size: 1.3rem;
+            color: var(--clr-gold);
+            margin: 0.3rem 0;
+            letter-spacing: 2px;
+        }
+
+        .rating-count {
+            font-size: 0.83rem;
+            color: var(--clr-text-muted);
+        }
+
+        .rating-divider {
+            width: 1px;
+            background: var(--clr-border);
+            align-self: stretch;
+        }
+
+        .rating-bars {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .rating-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating-bar-label {
+            font-size: 0.8rem;
+            color: var(--clr-text-muted);
+            width: 50px;
+            flex-shrink: 0;
+        }
+
+        .rating-bar-track {
+            flex: 1;
+            height: 8px;
+            background: var(--clr-surface-2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .rating-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--clr-gold), var(--clr-gold-dark));
+            border-radius: 4px;
+        }
+
+        .rating-bar-pct {
+            font-size: 0.78rem;
+            color: var(--clr-text-muted);
+            width: 32px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        /* Review Cards */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--space-l);
+        }
+
+        .review-card {
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-l);
+            padding: 1.8rem;
+            transition: transform var(--trans), box-shadow var(--trans), border-color var(--trans);
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 0.8rem;
+            right: 1.2rem;
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            color: rgba(201, 168, 76, 0.1);
+            line-height: 1;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card);
+            border-color: rgba(201, 168, 76, 0.4);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .review-stars {
+            color: var(--clr-gold);
+            letter-spacing: 2px;
+        }
+
+        .review-date {
+            font-size: 0.76rem;
+            color: var(--clr-text-muted);
+        }
+
+        .review-text {
+            font-size: 0.92rem;
+            color: var(--clr-text-muted);
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 1.2rem;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .review-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--clr-gold), var(--clr-gold-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .review-author-name {
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .review-author-dog {
+            font-size: 0.78rem;
+            color: var(--clr-text-muted);
+        }
+
+        .review-pkg {
+            margin-top: 0.5rem;
+        }
+
+        /* Platform logos */
+        .platform-row {
+            display: flex;
+            gap: var(--space-m);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .platform-card {
+            flex: 1;
+            min-width: 180px;
+            max-width: 260px;
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-l);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .platform-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .platform-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .platform-score {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--clr-gold);
+        }
+
+        .platform-stars {
+            color: var(--clr-gold);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+    <nav class="navbar" role="navigation" aria-label="التنقل الرئيسي">
+        <a class="nav-logo" href="index.html">
+            <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="about.html">من نحن</a></li>
+            <li><a href="facilities.html">المرافق</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="packages.html">الباقات</a></li>
+            <li><a href="gallery.html">المعرض</a></li>
+            <li><a href="advice.html">نصائح</a></li>
+            <li><a href="reviews.html" class="active">التقييمات</a></li>
+            <li><a href="location.html">الموقع</a></li>
+            <li><a href="contact.html" class="nav-cta">احجز الآن</a></li>
+        </ul>
+        <button class="hamburger" aria-label="تبديل القائمة"
+            aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="mobile-menu" role="dialog"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a
+            href="facilities.html">المرافق</a><a href="services.html">الخدمات</a><a
+            href="packages.html">الباقات</a><a href="gallery.html">المعرض</a><a href="advice.html">نصائح</a><a
+            href="reviews.html">التقييمات</a><a href="location.html">الموقع</a><a href="contact.html"
+            class="btn btn-primary mt-m">احجز الآن</a></div>
+
+    <main id="main-content" class="page-wrapper">
+        <section class="page-hero" aria-label="Reviews hero">
+            <div class="reviews-hero-bg" aria-hidden="true"></div>
+            <div style="position:relative;z-index:1;text-align:center;">
+                <div class="section-label">موثوق به من قبل الآلاف</div>
+                <h1 class="page-hero-title">ما يقوله <em>آباء</em> الحيوانات الأليفة</h1>
+                <p class="page-hero-sub">تقييمات حقيقية من أصحاب الكلاب في هونغ كونغ الذين يثقون بمنازل محبة لرعاية أغلى أفراد عائلتهم.</p>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="ratings-heading">
+            <div class="section-wide">
+                <!-- Rating Summary -->
+                <div class="rating-summary" data-reveal>
+                    <div class="rating-overall">
+                        <div class="rating-score" aria-label="4.9 out of 5">4.9</div>
+                        <div class="rating-stars" aria-label="5 stars">★★★★★</div>
+                        <div class="rating-count">بناءً على 347 تقييماً</div>
+                    </div>
+                    <div class="rating-divider" aria-hidden="true"></div>
+                    <div class="rating-bars" aria-label="Rating breakdown">
+                        <div class="rating-bar-row"><span class="rating-bar-label">5 ★</span>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill" style="width:92%"></div>
+                            </div><span class="rating-bar-pct">92%</span>
+                        </div>
+                        <div class="rating-bar-row"><span class="rating-bar-label">4 ★</span>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill"
+                                    style="width:6%;background:linear-gradient(90deg,#a8855a,#7a5f30)"></div>
+                            </div><span class="rating-bar-pct">6%</span>
+                        </div>
+                        <div class="rating-bar-row"><span class="rating-bar-label">3 ★</span>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill"
+                                    style="width:1.5%;background:linear-gradient(90deg,#6b7280,#4b5563)"></div>
+                            </div><span class="rating-bar-pct">1.5%</span>
+                        </div>
+                        <div class="rating-bar-row"><span class="rating-bar-label">2 ★</span>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill"
+                                    style="width:0.5%;background:linear-gradient(90deg,#4b5563,#374151)"></div>
+                            </div><span class="rating-bar-pct">0.5%</span>
+                        </div>
+                        <div class="rating-bar-row"><span class="rating-bar-label">1 ★</span>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill" style="width:0%;background:transparent"></div>
+                            </div><span class="rating-bar-pct">0%</span>
+                        </div>
+                    </div>
+                    <div class="rating-divider" aria-hidden="true"></div>
+                    <div>
+                        <div
+                            style="font-size:.85rem;font-weight:700;color:var(--clr-text-muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.8rem;">
+                            تم تقييمنا أيضاً على</div>
+                        <div class="platform-row" style="gap:.75rem;justify-content:flex-start;">
+                            <div class="platform-card" style="min-width:130px;padding:1rem;">
+                                <div class="platform-icon">🗺️</div>
+                                <div class="platform-name">جوجل</div>
+                                <div class="platform-score">4.9</div>
+                                <div class="platform-stars">★★★★★</div>
+                            </div>
+                            <div class="platform-card" style="min-width:130px;padding:1rem;">
+                                <div class="platform-icon">📘</div>
+                                <div class="platform-name">فيسبوك</div>
+                                <div class="platform-score">4.8</div>
+                                <div class="platform-stars">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews Grid -->
+                <div class="section-label mb-m" data-reveal>شهادات العملاء</div>
+                <h2 class="section-heading mb-l" id="ratings-heading" data-reveal><em>تقييمات</em> حديثة</h2>
+                <div class="reviews-grid">
+                    <!-- Review 1 -->
+                    <article class="review-card" data-reveal>
+                        <div class="review-header">
+                            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+                            <div class="review-date">فبراير 2025</div>
+                        </div>
+                        <p class="review-text">منازل محبة كان كل ما يمكن أن نأمله. بقيت كليبتنا جولدن ريتريفر 'بسكويت' لمدة أسبوعين أثناء سفرنا إلى الخارج، وعادت سعيدة وبصحة جيدة ومهندمة. كانت الصور اليومية رائعة جداً — شعرنا تقريباً بالغيرة من الوقت الممتع الذي كانت تقضيه!</p>
+                        <div class="review-author">
+                            <div class="review-avatar" aria-hidden="true">👩</div>
+                            <div>
+                                <div class="review-author-name">Sarah L.</div>
+                                <div class="review-author-dog">🐕 بسكويت، جولدن ريتريفر</div>
+                                <div class="review-pkg mt-s"><span class="badge">باقة فاخرة</span></div>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Review 2 -->
+                    <article class="review-card" data-reveal data-delay="80">
+                        <div class="review-header">
+                            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+                            <div class="review-date">يناير 2025</div>
+                        </div>
+                        <p class="review-text">موتشي يعشق منازل محبة تماماً. قد تشعر بالقلق حول الأشخاص الجدد، لكن أسلوب الفريق كان لطيفاً وصبوراً. بحلول اليوم الثاني كانت تركض في المروج وكأنها عاشت هناك إلى الأبد. كانت نتيجة العناية خالية من العيوب أيضاً — بدت وكأنها كلبة عروض!</p>
+                        <div class="review-author">
+                            <div class="review-avatar" aria-hidden="true">👨</div>
+                            <div>
+                                <div class="review-author-name">James T.</div>
+                                <div class="review-author-dog">🐩 موتشي، توي بودل</div>
+                                <div class="review-pkg mt-s"><span class="badge">باقة كلاسيكية</span></div>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Review 3 -->
+                    <article class="review-card" data-reveal data-delay="160">
+                        <div class="review-header">
+                            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+                            <div class="review-date">يناير 2025</div>
+                        </div>
+                        <p class="review-text">روكي لديه احتياجات معقدة بعد الجراحة وكنت عصبية بشأن تركه. صمم فريق منازل محبة خطة تعافي مخصصة، وأعطوه دوائه بشكل مثالي، وحصلت على تحديثات فيديو يومية. كان الدعم البيطري استثنائياً. عاد روكي الآن إلى كامل صحته — أرجع الفضل إلى هذا الفريق.</p>
+                        <div class="review-author">
+                            <div class="review-avatar" aria-hidden="true">👩‍🦰</div>
+                            <div>
+                                <div class="review-author-name">Emily C.</div>
+                                <div class="review-author-dog">🦮 روكي، بوردر كولي</div>
+                                <div class="review-pkg mt-s"><span class="badge">باقة مخصصة</span></div>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Review 4 -->
+                    <article class="review-card" data-reveal data-delay="240">
+                        <div class="review-header">
+                            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+                            <div class="review-date">ديسمبر 2024</div>
+                        </div>
+                        <p class="review-text">لقد جربنا ثلاثة فنادق للكلاب في هونغ كونغ ولا شيء يقترب من منازل محبة. المرافق رائعة حقاً، والموظفون يحبون بوضوح ما يفعلونه، ودائماً ما يعود اللابرادور الخاص بي بطاقة هز الذيل السعيدة تلك. يستحق كل سنت. خيارنا الأول في كل مرة.</p>
+                        <div class="review-author">
+                            <div class="review-avatar" aria-hidden="true">🧑</div>
+                            <div>
+                                <div class="review-author-name">Marcus W.</div>
+                                <div class="review-author-dog">🐶 دوك، لابرادور ريتريفر</div>
+                                <div class="review-pkg mt-s"><span class="badge">باقة فاخرة</span></div>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Review 5 -->
+                    <article class="review-card" data-reveal data-delay="320">
+                        <div class="review-header">
+                            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+                            <div class="review-date">نوفمبر 2024</div>
+                        </div>
+                        <p class="review-text">جعلت خدمة النقل من وإلى الباب كل شيء سهلاً للغاية. تم جمع لونا من بابنا في عربة نقل نظيفة ومكيفة، وعادت إلى المنزل آمنة وهادئة. مثالي للآباء المشغولين. لقد استخدمنا الإقامة النهارية عدة مرات في الأسبوع أثناء وجودنا في العمل — نوصي به بشدة للآباء العاملين الآخرين للحيوانات الأليفة!</p>
+                        <div class="review-author">
+                            <div class="review-avatar" aria-hidden="true">👩</div>
+                            <div>
+                                <div class="review-author-name">Chloe M.</div>
+                                <div class="review-author-dog">🐕‍🦺 لونا، شيه تزو</div>
+                                <div class="review-pkg mt-s"><span class="badge">باقة إقامة نهارية</span></div>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Review 6 -->
+                    <article class="review-card" data-reveal data-delay="400">
+                        <div class="review-header">
+                            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+                            <div class="review-date">أكتوبر 2024</div>
+                        </div>
+                        <p class="review-text">بصراحة أفضل شيء حدث لكلبنا منذ أن تبنيناه. ماكس الآن يتحمس عندما يرى وصول عربة منازل محبة — هذا يقول كل شيء. المشي في الغابة هو المفضل لديه على الإطلاق. شكرا لدانيال والفريق بأكمله لجعله يشعر وكأنه في منزله.</p>
+                        <div class="review-author">
+                            <div class="review-avatar" aria-hidden="true">👨</div>
+                            <div>
+                                <div class="review-author-name">Henry K.</div>
+                                <div class="review-author-dog">🐕 ماكس، سلالة مختلطة تم إنقاذها</div>
+                                <div class="review-pkg mt-s"><span class="badge">باقة كلاسيكية</span></div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="text-center mt-l" data-reveal>
+                    <a href="contact.html" class="btn btn-primary">احجز إقامة لكلبك</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-grid section-wide" style="max-width:1400px;margin:0 auto;">
+            <div class="footer-brand"><a class="nav-logo" href="index.html"
+                    style="margin-bottom:.8rem;display:inline-flex;">
+                    <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+                </a>
+                <p>فندق الكلاب الفاخر الرائد في هونغ كونغ.</p>
+                <div class="footer-socials"><a href="#" class="footer-social-btn" aria-label="Instagram">📸</a><a
+                        href="#" class="footer-social-btn" aria-label="فيسبوك">📘</a><a href="#"
+                        class="footer-social-btn" aria-label="WhatsApp">💬</a></div>
+            </div>
+            <div class="footer-col">
+                <h4>استكشف</h4>
+                <ul>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="facilities.html">المرافق</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="packages.html">الباقات</a></li>
+                    <li><a href="gallery.html">المعرض</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="advice.html">نصائح للحيوانات الأليفة</a></li>
+                    <li><a href="reviews.html">التقييمات</a></li>
+                    <li><a href="location.html">الموقع</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="tel:+85212345678">+852 1234 5678</a></li>
+                    <li><a href="mailto:hello@lovinghomes.hk">hello@lovinghomes.hk</a></li>
+                    <li><a href="location.html">ساي كونغ، هونغ كونغ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom section-wide" style="max-width:1400px;margin:0 auto;"><span>&copy; 2025 Loving Homes
+                Ltd.</span><span>صُنع بحب ❤️ من أجل الكلاب</span></div>
+    </footer>
+    <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+    <script src="main.js"></script>
+</body>
+
+</html>

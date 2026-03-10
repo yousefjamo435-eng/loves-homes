@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="تعرف على منازل محبة — فندق الكلاب الفاخر الأكثر ثقة في هونغ كونغ. قصتنا، مهمتنا، قيمنا وفريقنا المتفاني." />
+    <title>من نحن | فندق منازل محبة للكلاب · هونغ كونغ</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .about-hero-art {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            background: radial-gradient(ellipse 70% 60% at 60% 0%, rgba(201, 168, 76, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 10% 90%, rgba(58, 123, 213, 0.1) 0%, transparent 55%),
+                linear-gradient(160deg, #0d1117, #131820);
+        }
+
+        .about-intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .about-intro-visual {
+            border-radius: var(--radius-l);
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--clr-surface), var(--clr-surface-2));
+            border: 1px solid var(--clr-border);
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .about-big-icon {
+            font-size: 8rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .about-intro-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 30%, rgba(201, 168, 76, 0.1), transparent 60%);
+        }
+
+        @media (max-width: 760px) {
+            .about-intro {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: var(--space-m);
+        }
+
+        .value-card {
+            padding: var(--space-m);
+            border-radius: var(--radius-m);
+            border: 1px solid var(--clr-border);
+            background: var(--clr-surface);
+            transition: transform var(--trans), border-color var(--trans);
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(201, 168, 76, 0.5);
+        }
+
+        .value-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .value-name {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            color: var(--clr-gold);
+        }
+
+        .value-desc {
+            font-size: 0.88rem;
+            color: var(--clr-text-muted);
+            line-height: 1.75;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--space-l);
+        }
+
+        .team-card {
+            text-align: center;
+            padding: var(--space-l);
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-l);
+            transition: transform var(--trans), box-shadow var(--trans);
+        }
+
+        .team-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .team-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--clr-gold), var(--clr-gold-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border: 3px solid rgba(201, 168, 76, 0.3);
+        }
+
+        .team-name {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .team-role {
+            font-size: 0.82rem;
+            color: var(--clr-gold);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .team-bio {
+            font-size: 0.86rem;
+            color: var(--clr-text-muted);
+            line-height: 1.7;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--clr-gold), var(--clr-gold-dark) 80%, transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: var(--space-l);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.5rem;
+            top: 4px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--clr-gold);
+            border: 3px solid var(--clr-bg);
+            box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.3);
+        }
+
+        .timeline-year {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--clr-gold);
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-text {
+            font-size: 0.9rem;
+            color: var(--clr-text-muted);
+            line-height: 1.7;
+        }
+
+        .cert-row {
+            display: flex;
+            gap: var(--space-m);
+            flex-wrap: wrap;
+            margin-top: var(--space-l);
+        }
+
+        .cert-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 1.2rem;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--clr-border);
+            background: var(--clr-surface);
+            font-size: 0.85rem;
+            color: var(--clr-text-muted);
+        }
+
+        .cert-badge span {
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+    <nav class="navbar" role="navigation" aria-label="التنقل الرئيسي">
+        <a class="nav-logo" href="index.html">
+            <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="about.html" class="active">من نحن</a></li>
+            <li><a href="facilities.html">المرافق</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="packages.html">الباقات</a></li>
+            <li><a href="gallery.html">المعرض</a></li>
+            <li><a href="advice.html">نصائح</a></li>
+            <li><a href="reviews.html">التقييمات</a></li>
+            <li><a href="location.html">الموقع</a></li>
+            <li><a href="contact.html" class="nav-cta">احجز الآن</a></li>
+        </ul>
+        <button class="hamburger" aria-label="تبديل القائمة"
+            aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="mobile-menu" role="dialog" aria-label="التنقل للجوال">
+        <a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="facilities.html">المرافق</a>
+        <a href="services.html">الخدمات</a><a href="packages.html">الباقات</a><a href="gallery.html">المعرض</a>
+        <a href="advice.html">نصائح</a><a href="reviews.html">التقييمات</a><a href="location.html">الموقع</a>
+        <a href="contact.html" class="btn btn-primary mt-m">احجز الآن</a>
+    </div>
+
+    <main id="main-content" class="page-wrapper">
+        <section class="page-hero" aria-label="About page hero">
+            <div class="about-hero-art" aria-hidden="true"></div>
+            <div style="position:relative;z-index:1;text-align:center;">
+                <div class="section-label">قصتنا</div>
+                <h1 class="page-hero-title">عن <em>منازل محبة</em></h1>
+                <p class="page-hero-sub">فندق للكلاب تأسس عائلياً مبني على الحب والخبرة والتزام لا هوادة فيه برعاية الحيوان.</p>
+            </div>
+        </section>
+
+        <!-- About Intro -->
+        <section class="section" aria-labelledby="story-heading">
+            <div class="section-wide">
+                <div class="about-intro">
+                    <div data-reveal>
+                        <div class="section-label">من نحن</div>
+                        <h2 class="section-heading" id="story-heading">تأسسنا بـ <em>شغف</em></h2>
+                        <div class="gold-divider"></div>
+                        <p style="color:var(--clr-text-muted);line-height:1.85;margin-bottom:1.2rem;">
+                            تأسست منازل محبة في عام 2017 من قبل فريق من محبي الكلاب والمحترفين المعتمدين في رعاية الحيوان في قلب هونغ كونغ. انزعج مؤسسونا من بيوت الكلاب القائمة على الأقفاص غير الشخصية، وتخيلوا مكاناً تشعر فيه الكلاب وكأنها في منزلها حقاً — محاطة بالدفء والتحفيز والرعاية المتخصصة.
+                        </p>
+                        <p style="color:var(--clr-text-muted);line-height:1.85;margin-bottom:1.8rem;">
+                            Today, Loving Homes is recognised as فندق الكلاب الفاخر الرائد في هونغ كونغ, hosting thousands
+                            of dogs each year across our Sai Kung facility. We combine five-star hospitality with
+                            professional animal care to deliver a truly unique experience.
+                        </p>
+                        <div class="cert-row">
+                            <div class="cert-badge"><span>🏆</span> معتمد من HKSPCA</div>
+                            <div class="cert-badge"><span>🩺</span> شريك بيطري مرخص</div>
+                            <div class="cert-badge"><span>🌿</span> ممارسات صديقة للبيئة</div>
+                        </div>
+                    </div>
+                    <div class="about-intro-visual" data-reveal data-delay="150">
+                        <div class="about-big-icon" aria-hidden="true">🐕</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Values -->
+        <section class="section" style="background:var(--clr-bg-2);margin:0;" aria-labelledby="values-heading">
+            <div class="section-wide">
+                <div class="text-center" data-reveal>
+                    <div class="section-label">مبادئنا</div>
+                    <h2 class="section-heading" id="values-heading"><em>قيمنا</em> الأساسية</h2>
+                </div>
+                <div class="values-grid mt-l">
+                    <div class="value-card" data-reveal>
+                        <div class="value-icon">❤️</div>
+                        <div class="value-name">الحب والتعاطف</div>
+                        <p class="value-desc">يُعامل كل كلب كفرد عزيز من العائلة — وليس رقماً. نحن نستثمر عاطفياً في رفاهية كل ضيف.</p>
+                    </div>
+                    <div class="value-card" data-reveal data-delay="80">
+                        <div class="value-icon">🔬</div>
+                        <div class="value-name">الخبرات المهنية</div>
+                        <p class="value-desc">يحمل موظفونا شهادات معترف بها دولياً في سلوك الحيوان، والتغذية، والإسعافات الأولية.</p>
+                    </div>
+                    <div class="value-card" data-reveal data-delay="160">
+                        <div class="value-icon">🔒</div>
+                        <div class="value-name">السلامة أولاً</div>
+                        <p class="value-desc">من المروج الآمنة إلى المراقبة على مدار الساعة، نحافظ على أعلى معايير السلامة لحماية كل كلب في رعايتنا.</p>
+                    </div>
+                    <div class="value-card" data-reveal data-delay="240">
+                        <div class="value-icon">🤝</div>
+                        <div class="value-name">الشفافية</div>
+                        <p class="value-desc">نحن نؤمن بالتواصل المفتوح — تحديثات يومية بالصور، تقارير صحية، وإمكانية الوصول إلينا دائماً.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- رحلتنا (Timeline) -->
+        <section class="section" aria-labelledby="timeline-heading">
+            <div class="section-wide">
+                <div class="grid-2" style="gap:var(--space-xl);align-items:start;">
+                    <div data-reveal>
+                        <div class="section-label">رحلتنا</div>
+                        <h2 class="section-heading" id="timeline-heading">معالم مهمة و<br /><em>نمو</em></h2>
+                        <div class="gold-divider"></div>
+                        <p style="color:var(--clr-text-muted);line-height:1.8;">
+                            من خدمة إقامة منزلية صغيرة إلى فندق الكلاب الأكثر حصولاً على جوائز في هونغ كونغ — إليك كيف نَمَوْنا مع الحفاظ على الحب في مركز اهتمامنا.
+                        </p>
+                    </div>
+                    <div data-reveal data-delay="120">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-year">2017</div>
+                                <div class="timeline-title">التأسيس</div>
+                                <p class="timeline-text">فتحت منازل محبة أبوابها في ساي كونغ بـ 10 أجنحة وفريق صغير وشغوف مكون من 5 أفراد.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-year">2018</div>
+                                <div class="timeline-title">شراكة بيطرية</div>
+                                <p class="timeline-text">عقدنا شراكة مع عيادة بيطرية مرخصة في هونغ كونغ لتقديم دعم طبي عند الطلب على مدار الساعة.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-year">2020</div>
+                                <div class="timeline-title">توسعة ومرافق جديدة</div>
+                                <p class="timeline-text">تمت إضافة صالون العناية، وبرنامج المشي في الغابة، والمروج الخارجية، وخدمة النقل.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-year">2022</div>
+                                <div class="timeline-title">تقدير من جمعية HKSPCA</div>
+                                <p class="timeline-text">الاعتراف بنا من قبل جمعية SPCA في هونغ كونغ لمعايير رعاية الحيوان المتميزة وممارسات الرفاهية.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-year">2025</div>
+                                <div class="timeline-title">أكثر من 2,500 كلب سعيد والعدد في ازدياد</div>
+                                <p class="timeline-text">نخدم الآن أكثر من 2,500 كلب سنوياً مع فريق من 30 متخصصاً في الرعاية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Team -->
+        <section class="section" style="background:var(--clr-bg-2);margin:0;" aria-labelledby="team-heading">
+            <div class="section-wide">
+                <div class="text-center" data-reveal>
+                    <div class="section-label">الأشخاص الذين يقفون وراء الكواليس</div>
+                    <h2 class="section-heading" id="team-heading">تعرف على <em>فريقنا</em></h2>
+                </div>
+                <div class="team-grid mt-l">
+                    <div class="team-card" data-reveal>
+                        <div class="team-avatar">👩</div>
+                        <div class="team-name">د. ميشيل تشان</div>
+                        <div class="team-role">المؤسسة ورئيسة الرفاهية</div>
+                        <p class="team-bio">مدافعة عن الحيوانات مدى الحياة بخبرة 15 عاماً في التمريض البيطري. شكلت رؤية ميشيل فلسفة منازل محبة.</p>
+                    </div>
+                    <div class="team-card" data-reveal data-delay="100">
+                        <div class="team-avatar">👨</div>
+                        <div class="team-name">كيفن لام</div>
+                        <div class="team-role">كبير الأطباء البيطريين</div>
+                        <p class="team-bio">طبيب بيطري مسجل ذو خبرة في الطب السلوكي. يقود كيفن برنامج المراقبة الصحية لدينا على مدار 24/7.</p>
+                    </div>
+                    <div class="team-card" data-reveal data-delay="200">
+                        <div class="team-avatar">👩‍🦰</div>
+                        <div class="team-name">صوفي وونغ</div>
+                        <div class="team-role">أخصائية العناية الرئيسية</div>
+                        <p class="team-bio">بطلة عالمية مدربة في سيول ولندن وسيدني. تجلب صوفي أسلوباً دولياً إلى صالون العناية الخاص بنا.</p>
+                    </div>
+                    <div class="team-card" data-reveal data-delay="300">
+                        <div class="team-avatar">🧑</div>
+                        <div class="team-name">دانيال نج</div>
+                        <div class="team-role">قائد الأنشطة والتدريب</div>
+                        <p class="team-bio">خبير معتمد في سلوك الكلاب ومصمم لبرامج الإثراء. كل نزهة هي مغامرة مع دانيال!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section" aria-label="About page CTA">
+            <div class="section-wide">
+                <div class="cta-banner"
+                    style="background:linear-gradient(135deg,rgba(201,168,76,.15),rgba(58,123,213,.1));border:1px solid var(--clr-border);border-radius:var(--radius-xl);padding:4rem 3rem;text-align:center;"
+                    data-reveal>
+                    <h2 style="font-family:var(--font-serif);font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1rem;">
+                        تعال وتعرف على عائلة <em style="color:var(--clr-gold);">منازل محبة</em></h2>
+                    <p
+                        style="color:var(--clr-text-muted);margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto;">
+                        حدد موعداً لجولة في منشأتنا أو ببساطة تواصل معنا — نود الترحيب بك وبكلبك.</p>
+                    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+                        <a href="contact.html" class="btn btn-primary">اتصل بنا</a>
+                        <a href="facilities.html" class="btn btn-ghost">شاهد مرافقنا</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-grid section-wide" style="max-width:1400px;margin:0 auto;">
+            <div class="footer-brand">
+                <a class="nav-logo" href="index.html" style="margin-bottom:.8rem;display:inline-flex;">
+                    <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+                </a>
+                <p>فندق الكلاب الفاخر الرائد في هونغ كونغ — حيث تترك كل طبعة قدم ذكرى.</p>
+                <div class="footer-socials"><a href="#" class="footer-social-btn" aria-label="Instagram">📸</a><a
+                        href="#" class="footer-social-btn" aria-label="Facebook">📘</a><a href="#"
+                        class="footer-social-btn" aria-label="WhatsApp">💬</a></div>
+            </div>
+            <div class="footer-col">
+                <h4>استكشف</h4>
+                <ul>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="facilities.html">المرافق</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="packages.html">الباقات</a></li>
+                    <li><a href="gallery.html">المعرض</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="advice.html">نصائح للحيوانات الأليفة</a></li>
+                    <li><a href="reviews.html">التقييمات</a></li>
+                    <li><a href="location.html">الموقع</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="tel:+85212345678">+852 1234 5678</a></li>
+                    <li><a href="mailto:hello@lovinghomes.hk">hello@lovinghomes.hk</a></li>
+                    <li><a href="location.html">ساي كونغ، هونغ كونغ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom section-wide" style="max-width:1400px;margin:0 auto;"><span>&copy; 2025 Loving Homes
+                Ltd.</span><span>صُنع بحب ❤️ من أجل الكلاب</span></div>
+    </footer>
+    <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+    <script src="main.js"></script>
+</body>
+
+</html>

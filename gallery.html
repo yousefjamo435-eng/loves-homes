@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="تصفح معرض صور منازل محبة — شاهد مرافقنا، والكلاب السعيدة، والمروج الخارجية، وصالون العناية والمزيد في هونغ كونغ." />
+    <title>المعرض | فندق منازل محبة للكلاب · هونغ كونغ</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .gallery-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse 70% 50% at 80% 10%, rgba(201, 168, 76, 0.14), transparent 55%),
+                linear-gradient(160deg, #0d1117, #131820);
+        }
+
+        /* Masonry-style gallery */
+        .gallery-masonry {
+            columns: 4;
+            column-gap: var(--space-m);
+        }
+
+        @media (max-width: 1100px) {
+            .gallery-masonry {
+                columns: 3;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .gallery-masonry {
+                columns: 2;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .gallery-masonry {
+                columns: 1;
+            }
+        }
+
+        .gallery-cell {
+            break-inside: avoid;
+            margin-bottom: var(--space-m);
+            border-radius: var(--radius-m);
+            overflow: hidden;
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            position: relative;
+            cursor: zoom-in;
+            transition: transform var(--trans), box-shadow var(--trans);
+        }
+
+        .gallery-cell:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-card);
+        }
+
+        .gallery-cell-inner {
+            aspect-ratio: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 140px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-emoji {
+            font-size: 4.5rem;
+            z-index: 1;
+            position: relative;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .gallery-cell-inner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--color, linear-gradient(135deg, rgba(201, 168, 76, 0.12), rgba(58, 123, 213, 0.08)));
+        }
+
+        .gallery-label {
+            padding: 0.8rem 1rem;
+            font-size: 0.82rem;
+            color: var(--clr-text-muted);
+            border-top: 1px solid var(--clr-border);
+            background: var(--clr-surface);
+        }
+
+        .gallery-label strong {
+            display: block;
+            color: var(--clr-text);
+            font-size: 0.9rem;
+            margin-bottom: 0.15rem;
+        }
+
+        /* Filter tab bar */
+        .gallery-filter {
+            margin-bottom: var(--space-l);
+        }
+
+        /* Tall cell */
+        .gallery-cell.tall .gallery-cell-inner {
+            min-height: 220px;
+        }
+
+        .gallery-cell.xtall .gallery-cell-inner {
+            min-height: 320px;
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+    <nav class="navbar" role="navigation" aria-label="التنقل الرئيسي">
+        <a class="nav-logo" href="index.html">
+            <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="about.html">من نحن</a></li>
+            <li><a href="facilities.html">المرافق</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="packages.html">الباقات</a></li>
+            <li><a href="gallery.html" class="active">المعرض</a></li>
+            <li><a href="advice.html">نصائح</a></li>
+            <li><a href="reviews.html">التقييمات</a></li>
+            <li><a href="location.html">الموقع</a></li>
+            <li><a href="contact.html" class="nav-cta">احجز الآن</a></li>
+        </ul>
+        <button class="hamburger" aria-label="تبديل القائمة"
+            aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="mobile-menu" role="dialog"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a
+            href="facilities.html">المرافق</a><a href="services.html">الخدمات</a><a
+            href="packages.html">الباقات</a><a href="gallery.html">المعرض</a><a href="advice.html">نصائح</a><a
+            href="reviews.html">التقييمات</a><a href="location.html">الموقع</a><a href="contact.html"
+            class="btn btn-primary mt-m">احجز الآن</a></div>
+
+    <main id="main-content" class="page-wrapper">
+        <section class="page-hero" aria-label="Gallery hero">
+            <div class="gallery-hero-bg" aria-hidden="true"></div>
+            <div style="position:relative;z-index:1;text-align:center;">
+                <div class="section-label">الحياة في منازل محبة</div>
+                <h1 class="page-hero-title"><em>معرضنا</em></h1>
+                <p class="page-hero-sub">لمحة عن العالم الرائع لضيوفنا من الكلاب — سعداء ونشطون ويعيشون أفضل أيام حياتهم.</p>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="gallery-heading">
+            <div class="section-wide">
+                <div class="text-center" data-reveal>
+                    <h2 class="section-heading" id="gallery-heading" style="font-size:1.5rem;">لحظات
+                        <em>نعتز بها</em></h2>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="gallery-filter tab-bar mt-m" role="tablist" aria-label="تصفية المعرض">
+                    <button class="tab-btn active" onclick="filterGallery(this,'all')" role="tab">الكل</button>
+                    <button class="tab-btn" onclick="filterGallery(this,'outdoor')" role="tab">خارجي</button>
+                    <button class="tab-btn" onclick="filterGallery(this,'grooming')" role="tab">العناية</button>
+                    <button class="tab-btn" onclick="filterGallery(this,'suites')" role="tab">أجنحة</button>
+                    <button class="tab-btn" onclick="filterGallery(this,'activities')" role="tab">أنشطة</button>
+                    <button class="tab-btn" onclick="filterGallery(this,'team')" role="tab">الفريق</button>
+                </div>
+
+                <div class="gallery-masonry mt-l" id="gallery-grid">
+                    <!-- Outdoor -->
+                    <div class="gallery-cell tall" data-cat="outdoor" data-reveal>
+                        <div class="gallery-cell-inner"
+                            style="--color:linear-gradient(135deg,rgba(34,197,94,.1),rgba(16,185,129,.05))"><span
+                                class="gallery-emoji" aria-hidden="true">🌿</span></div>
+                        <div class="gallery-label"><strong>مروج مشمسة</strong>وقت لعب خارجي مراقب في مروجنا الخضراء الآمنة</div>
+                    </div>
+                    <div class="gallery-cell" data-cat="suites" data-reveal data-delay="50">
+                        <div class="gallery-cell-inner"
+                            style="--color:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.04))"><span
+                                class="gallery-emoji" aria-hidden="true">🛏️</span></div>
+                        <div class="gallery-label"><strong>جناح فاخر</strong>جناح ممتاز مريح مع تدفئة أرضية وتلفزيون</div>
+                    </div>
+                    <div class="gallery-cell xtall" data-cat="grooming" data-reveal data-delay="100">
+                        <div class="gallery-cell-inner"
+                            style="--color:linear-gradient(135deg,rgba(236,72,153,.08),rgba(167,139,250,.06))"><span
+                                class="gallery-emoji" aria-hidden="true">✂️</span></div>
+                        <div class="gallery-label"><strong>صالون عناية</strong>علاجات سبا احترافية لجميع السلالات</div>
+                    </div>
+                    <div class="gallery-cell" data-cat="activities" data-reveal data-delay="150">
+                        <div class="gallery-cell-inner"
+                            style="--color:linear-gradient(135deg,rgba(59,130,246,.1),rgba(99,102,241,.06))"><span
+                                class="gallery-emoji" aria-hidden="true">🎾</span></div>
+                        <div class="gallery-label"><strong>حظيرة اللعب الداخلية</strong>إثراء ومتعة في منطقة اللعب الداخلية</div>
+                    </div>
+                    <div class="gallery-cell tall" data-cat="outdoor" data-reveal data-delay="200">
+                        <div class="gallery-cell-inner"
+                            style="--color:linear-gradient(135deg,rgba(52,211,153,.1),rgba(6,182,212,.06))"><span
+                                class="gallery-emoji" aria-hidden="true">🌲</span></div>
+                        <div class="gallery-label"><strong>مشية الغابة</strong>مغامرات عبر مسارات ساي كونغ الجميلة</div>
+                    </div>
+                    <div class="gallery-cell" data-cat="team" data-reveal data-delay="250">
+                        <div class="gallery-cell-inner"
+                            style="--color:linear-gradient(135deg,rgba(251,191,36,.1),rgba(245,158,11,.06))"><span
+                                class="gallery-emoji" aria-hidden="true">👩‍⚕️</span></div>
+                        <div class="gallery-label"><strong>الرعاية البيطرية</strong>فريقنا البيطري على مدار 24/7 جاهز لكل احتياج</div>
+                    </div>
+                    <div class="gallery-cell" data-cat="outdoor" data-reveal data-delay="300">
+                        <div class="gallery-cell-inner"
+                            style="--color:linear-gradient(135deg,rgba(34,197,94,.12),rgba(20,184,166,.06))"><span
+                                class="gallery-emoji" aria-hidden="true">🏖️</span></div>
+                        <div class="gallery-label"><strong>حفرة الرمل</strong>نشاط الإثراء المفضل للجميع</div>
+                    </div>
+                    <div class="gallery-cell xtall" data-cat="activities" data-reveal data-delay="350">
+                        <div class="gallery-cell-inner"
+                            style="--color:linear-gradient(135deg,rgba(239,68,68,.08),rgba(249,115,22,.06))"><span
+                                class="gallery-emoji" aria-hidden="true">🏋️</span></div>
+                        <div class="gallery-label"><strong>مسار الرشاقة</strong>الحفاظ على كل كلب لائقاً ونشطاً كل يوم</div>
+                    </div>
+                    <div class="gallery-cell" data-cat="suites" data-reveal data-delay="400">
+                        <div class="gallery-cell-inner"
+                            style="--color:linear-gradient(135deg,rgba(201,168,76,.15),rgba(147,51,234,.06))"><span
+                                class="gallery-emoji" aria-hidden="true">📺</span></div>
+                        <div class="gallery-label"><strong>تلفزيون في الجناح</strong>برامج طبيعية لإبقاء الضيوف هادئين ومستمتعين</div>
+                    </div>
+                    <div class="gallery-cell" data-cat="grooming" data-reveal data-delay="450">
+                        <div class="gallery-cell-inner"
+                            style="--color:linear-gradient(135deg,rgba(236,72,153,.12),rgba(251,191,36,.06))"><span
+                                class="gallery-emoji" aria-hidden="true">🛁</span></div>
+                        <div class="gallery-label"><strong>حمام سبا</strong>علاجات حمام بالروائح وتجفيف
+                        </div>
+                    </div>
+                    <div class="gallery-cell tall" data-cat="team" data-reveal data-delay="500">
+                        <div class="gallery-cell-inner"
+                            style="--color:linear-gradient(135deg,rgba(99,102,241,.1),rgba(59,130,246,.06))"><span
+                                class="gallery-emoji" aria-hidden="true">🤝</span></div>
+                        <div class="gallery-label"><strong>فريقنا الرائع</strong>أكثر من 30 متخصصاً في الرعاية مكرسون لكلبك</div>
+                    </div>
+                    <div class="gallery-cell" data-cat="outdoor" data-reveal data-delay="550">
+                        <div class="gallery-cell-inner"
+                            style="--color:linear-gradient(135deg,rgba(34,197,94,.1),rgba(201,168,76,.08))"><span
+                                class="gallery-emoji" aria-hidden="true">🐕</span></div>
+                        <div class="gallery-label"><strong>حديقة خاصة</strong>منطقة عشبية حصرية للضيوف المميزين
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-l" data-reveal>
+                    <p style="color:var(--clr-text-muted);font-size:.9rem;margin-bottom:1rem;">شاهد اللقطات اليومية على وسائل التواصل الاجتماعي الخاصة بنا — تابعنا للحصول على تحديثات رائعة!</p>
+                    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+                        <a href="#" class="btn btn-ghost">📸 Instagram</a>
+                        <a href="#" class="btn btn-ghost">📘 Facebook</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-grid section-wide" style="max-width:1400px;margin:0 auto;">
+            <div class="footer-brand"><a class="nav-logo" href="index.html"
+                    style="margin-bottom:.8rem;display:inline-flex;">
+                    <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+                </a>
+                <p>فندق الكلاب الفاخر الرائد في هونغ كونغ.</p>
+                <div class="footer-socials"><a href="#" class="footer-social-btn" aria-label="Instagram">📸</a><a
+                        href="#" class="footer-social-btn" aria-label="Facebook">📘</a><a href="#"
+                        class="footer-social-btn" aria-label="WhatsApp">💬</a></div>
+            </div>
+            <div class="footer-col">
+                <h4>استكشف</h4>
+                <ul>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="facilities.html">المرافق</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="packages.html">الباقات</a></li>
+                    <li><a href="gallery.html">المعرض</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="advice.html">نصائح للحيوانات الأليفة</a></li>
+                    <li><a href="reviews.html">التقييمات</a></li>
+                    <li><a href="location.html">الموقع</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="tel:+85212345678">+852 1234 5678</a></li>
+                    <li><a href="mailto:hello@lovinghomes.hk">hello@lovinghomes.hk</a></li>
+                    <li><a href="location.html">ساي كونغ، هونغ كونغ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom section-wide" style="max-width:1400px;margin:0 auto;"><span>&copy; 2025 Loving Homes
+                Ltd.</span><span>صُنع بحب ❤️ من أجل الكلاب</span></div>
+    </footer>
+    <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+    <script src="main.js"></script>
+    <script>
+        function filterGallery(btn, cat) {
+            document.querySelectorAll('.gallery-filter .tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.gallery-cell').forEach(cell => {
+                const show = cat === 'all' || cell.dataset.cat === cat;
+                cell.style.display = show ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+
+</html>

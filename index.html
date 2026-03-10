@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="منازل محبة — فندق الكلاب الفاخر الرائد في هونغ كونغ. نقدم إقامة ممتازة، عناية، رعاية بيطرية وباقات مخصصة لحيوانك الأليف العزيز." />
+    <title>منازل محبة | فندق كلاب فاخر · هونغ كونغ</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* ── HOME-SPECIFIC ─────────────────────────── */
+
+        /* ── HERO ────────────────────────────────── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 5% 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201, 168, 76, 0.18) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 20% 80%, rgba(58, 123, 213, 0.12) 0%, transparent 55%),
+                linear-gradient(160deg, #0d1117 0%, #131820 50%, #1a2232 100%);
+        }
+
+        /* Floating paw prints decoration */
+        .hero-paws {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .hero-paw {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.05;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero-paw:nth-child(1) {
+            top: 12%;
+            left: 8%;
+            animation-delay: 0s;
+        }
+
+        .hero-paw:nth-child(2) {
+            top: 25%;
+            right: 10%;
+            animation-delay: 0.7s;
+        }
+
+        .hero-paw:nth-child(3) {
+            top: 60%;
+            left: 5%;
+            animation-delay: 1.4s;
+        }
+
+        .hero-paw:nth-child(4) {
+            top: 70%;
+            right: 7%;
+            animation-delay: 2.1s;
+        }
+
+        .hero-paw:nth-child(5) {
+            top: 42%;
+            left: 15%;
+            animation-delay: 0.3s;
+        }
+
+        .hero-paw:nth-child(6) {
+            top: 85%;
+            left: 55%;
+            animation-delay: 1.8s;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--clr-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-eyebrow::before,
+        .hero-eyebrow::after {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: var(--clr-gold);
+            opacity: 0.6;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            line-height: 1.1;
+            color: var(--clr-text);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title span {
+            color: var(--clr-gold);
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--clr-text-muted);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--clr-text-muted);
+            max-width: 580px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-badges {
+            margin-top: 4rem;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            color: var(--clr-text-muted);
+        }
+
+        .hero-badge-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Hero scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--clr-text-muted);
+            font-size: 0.76rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            animation: shimmer 2s ease infinite;
+        }
+
+        .scroll-dot {
+            width: 22px;
+            height: 36px;
+            border: 2px solid rgba(201, 168, 76, 0.5);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            padding-top: 6px;
+        }
+
+        .scroll-dot::before {
+            content: '';
+            width: 4px;
+            height: 8px;
+            background: var(--clr-gold);
+            border-radius: 2px;
+            animation: float 1.4s ease-in-out infinite;
+        }
+
+        /* ── STATS BAR ───────────────────────────── */
+        .stats-bar {
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-xl);
+            padding: 2rem 3rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            margin: -3rem 5% 0;
+            max-width: 1100px;
+        }
+
+        .stat-item {
+            padding: 0.5rem;
+        }
+
+        .stat-number {
+            font-family: var(--font-serif);
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--clr-gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--clr-text-muted);
+            margin-top: 0.4rem;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-divider {
+            width: 1px;
+            background: var(--clr-border);
+            align-self: stretch;
+            margin: 0 auto;
+            display: none;
+        }
+
+        @media (max-width: 760px) {
+            .stats-bar {
+                grid-template-columns: 1fr 1fr;
+                margin: 2rem 5% 0;
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── WHY US ──────────────────────────────── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-l);
+        }
+
+        .feature-card {
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-l);
+            padding: var(--space-l);
+            transition: transform var(--trans), border-color var(--trans), box-shadow var(--trans);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--clr-gold), var(--clr-gold-dark));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--trans);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(201, 168, 76, 0.4);
+            box-shadow: var(--shadow-card);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-title {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: var(--clr-text);
+        }
+
+        .feature-text {
+            font-size: 0.9rem;
+            color: var(--clr-text-muted);
+            line-height: 1.75;
+        }
+
+        /* ── PACKAGES PREVIEW ────────────────────── */
+        .packages-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-l);
+        }
+
+        .pkg-card {
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-l);
+            padding: var(--space-l);
+            position: relative;
+            overflow: hidden;
+            transition: transform var(--trans), box-shadow var(--trans);
+        }
+
+        .pkg-card.featured {
+            border-color: rgba(201, 168, 76, 0.6);
+            background: linear-gradient(160deg, var(--clr-surface) 0%, rgba(201, 168, 76, 0.07) 100%);
+        }
+
+        .pkg-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .pkg-badge {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+        }
+
+        .pkg-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .pkg-name {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--clr-gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .pkg-tagline {
+            font-size: 0.85rem;
+            color: var(--clr-text-muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .pkg-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .pkg-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.88rem;
+            color: var(--clr-text-muted);
+            padding: 0.3rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .pkg-features li::before {
+            content: '✦';
+            color: var(--clr-gold);
+            font-size: 0.65rem;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        /* ── TESTIMONIALS ────────────────────────── */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-l);
+        }
+
+        .testimonial-card {
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-l);
+            padding: var(--space-l);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-family: var(--font-serif);
+            font-size: 5rem;
+            color: rgba(201, 168, 76, 0.12);
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--clr-text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .author-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--clr-gold), var(--clr-gold-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .author-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .author-sub {
+            font-size: 0.78rem;
+            color: var(--clr-text-muted);
+        }
+
+        /* ── CTA BANNER ──────────────────────────── */
+        .cta-banner {
+            border-radius: var(--radius-xl);
+            padding: 4rem 3rem;
+            background: linear-gradient(135deg, rgba(201, 168, 76, 0.18) 0%, rgba(58, 123, 213, 0.1) 100%);
+            border: 1px solid var(--clr-border);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '🐾';
+            position: absolute;
+            font-size: 14rem;
+            opacity: 0.04;
+            right: -2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .cta-banner h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 1rem;
+        }
+
+        .cta-banner p {
+            color: var(--clr-text-muted);
+            margin-bottom: 2rem;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--clr-gold), var(--clr-gold-dark));
+            color: var(--clr-text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--trans), transform var(--trans);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" role="navigation" aria-label="التنقل الرئيسي">
+        <a class="nav-logo" href="index.html" aria-label="Loving Homes Home">
+            <div class="nav-logo-icon" aria-hidden="true">🐾</div>
+            منازل <span>محبة</span>
+        </a>
+        <ul class="nav-links" role="list">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="about.html">من نحن</a></li>
+            <li><a href="facilities.html">المرافق</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="packages.html">الباقات</a></li>
+            <li><a href="gallery.html">المعرض</a></li>
+            <li><a href="advice.html">نصائح</a></li>
+            <li><a href="reviews.html">التقييمات</a></li>
+            <li><a href="location.html">الموقع</a></li>
+            <li><a href="contact.html" class="nav-cta">احجز الآن</a></li>
+        </ul>
+        <button class="hamburger" aria-label="تبديل القائمة" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" role="dialog" aria-label="التنقل للجوال">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">من نحن</a>
+        <a href="facilities.html">المرافق</a>
+        <a href="services.html">الخدمات</a>
+        <a href="packages.html">الباقات</a>
+        <a href="gallery.html">المعرض</a>
+        <a href="advice.html">نصائح</a>
+        <a href="reviews.html">التقييمات</a>
+        <a href="location.html">الموقع</a>
+        <a href="contact.html" class="btn btn-primary mt-m">احجز الآن</a>
+    </div>
+
+    <main id="main-content" class="page-wrapper">
+
+        <!-- ── HERO ── -->
+        <section class="hero hero-parallax" aria-label="Hero">
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="hero-paws" aria-hidden="true">
+                <span class="hero-paw">🐾</span><span class="hero-paw">🐾</span>
+                <span class="hero-paw">🐾</span><span class="hero-paw">🐾</span>
+                <span class="hero-paw">🐾</span><span class="hero-paw">🐾</span>
+            </div>
+            <div class="hero-content animate-fade-up">
+                <div class="hero-eyebrow">فندق الكلاب الرائد في هونغ كونغ</div>
+                <h1 class="hero-title">
+                    حيث <span>يعيش</span> كلبك<br />
+                    <em>كالملوك</em>
+                </h1>
+                <p class="hero-subtitle">
+                    "منازل محبة" هو الملاذ الفاخر الأكثر ثقة في هونغ كونغ لإقامة الكلاب والصحة — نقدم رعاية خمس نجوم، وباقات مصممة خصيصاً، ودعم بيطري على مدار الساعة.
+                </p>
+                <div class="hero-cta-group">
+                    <a href="packages.html" class="btn btn-primary">استكشف الباقات</a>
+                    <a href="contact.html" class="btn btn-outline">احجز إقامة</a>
+                </div>
+                <div class="hero-badges">
+                    <div class="hero-badge"><span class="hero-badge-icon">🏆</span> رعاية حائزة على جوائز</div>
+                    <div class="hero-badge"><span class="hero-badge-icon">🩺</span> طبيب بيطري متاح 24/7</div>
+                    <div class="hero-badge"><span class="hero-badge-icon">📸</span> تحديثات يومية بالصور</div>
+                    <div class="hero-badge"><span class="hero-badge-icon">🚐</span> نقل من وإلى الباب</div>
+                </div>
+            </div>
+            <div class="scroll-indicator" aria-hidden="true">
+                <div class="scroll-dot"></div>
+                تمرير
+            </div>
+        </section>
+
+        <!-- ── STATS ── -->
+        <section aria-label="Statistics" class="section" style="padding-top: 5rem;">
+            <div class="stats-bar glass section-wide" style="margin: 0 auto;">
+                <div class="stat-item" data-reveal>
+                    <div class="stat-number" data-count="2500" data-suffix="+">0</div>
+                    <div class="stat-label">كلب من ضيوفنا السعداء</div>
+                </div>
+                <div class="stat-item" data-reveal data-delay="100">
+                    <div class="stat-number" data-count="8" data-suffix=" yrs">0</div>
+                    <div class="stat-label">سنوات من التميز</div>
+                </div>
+                <div class="stat-item" data-reveal data-delay="200">
+                    <div class="stat-number" data-count="98" data-suffix="%">0</div>
+                    <div class="stat-label">العملاء الراضين</div>
+                </div>
+                <div class="stat-item" data-reveal data-delay="300">
+                    <div class="stat-number" data-count="24" data-suffix="/7">0</div>
+                    <div class="stat-label">توافر الطبيب البيطري</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── WHY LOVING HOMES ── -->
+        <section class="section" aria-labelledby="why-heading">
+            <div class="section-wide">
+                <div class="text-center" data-reveal>
+                    <div class="section-label">لماذا تختارنا</div>
+                    <h2 class="section-heading" id="why-heading"><em>رعاية وراحة</em> لا مثيل لها</h2>
+                    <div class="gold-divider" style="margin: 0 auto var(--space-l);"></div>
+                </div>
+                <div class="features-grid">
+                    <article class="feature-card" data-reveal data-delay="0">
+                        <span class="feature-icon" aria-hidden="true">🛏️</span>
+                        <h3 class="feature-title">أجنحة فاخرة</h3>
+                        <p class="feature-text">تم تجهيز كل غرفة بتدفئة/تبريد أرضي، وتلفزيون بشاشة مسطحة، ومفروشات فاخرة — لأن كلبك يستحق الأفضل.</p>
+                    </article>
+                    <article class="feature-card" data-reveal data-delay="80">
+                        <span class="feature-icon" aria-hidden="true">🩺</span>
+                        <h3 class="feature-title">رعاية بيطرية 24/7</h3>
+                        <p class="feature-text">طبيب بيطري مرخص متاح دائماً. راحة البال — ليلاً أو نهاراً — لك ولأفراد عائلتك ذوي الفراء.</p>
+                    </article>
+                    <article class="feature-card" data-reveal data-delay="160">
+                        <span class="feature-icon" aria-hidden="true">✂️</span>
+                        <h3 class="feature-title">عناية فاخرة</h3>
+                        <p class="feature-text">يقدم صالون العناية المحترف لدينا حمامات، وتشذيب، وعناية بالأظافر، وعلاجات سبا ليوم كامل مصممة خصيصاً لكل سلالة.</p>
+                    </article>
+                    <article class="feature-card" data-reveal data-delay="240">
+                        <span class="feature-icon" aria-hidden="true">🌿</span>
+                        <h3 class="feature-title">مروج خارجية آمنة</h3>
+                        <p class="feature-text">مروج خارجية مصانة بشكل جميل ومسورة بالكامل للعب الآمن والمراقب والاستكشاف تحت المناظر الطبيعية في هونغ كونغ.</p>
+                    </article>
+                    <article class="feature-card" data-reveal data-delay="320">
+                        <span class="feature-icon" aria-hidden="true">🚐</span>
+                        <h3 class="feature-title">خدمة النقل</h3>
+                        <p class="feature-text">توفر مركباتنا المريحة والمكيفة خدمة النقل من الباب إلى الباب حتى يسافر حيوانك الأليف بأناقة وأمان.</p>
+                    </article>
+                    <article class="feature-card" data-reveal data-delay="400">
+                        <span class="feature-icon" aria-hidden="true">📸</span>
+                        <h3 class="feature-title">تحديثات يومية</h3>
+                        <p class="feature-text">احصل على تحديثات يومية بالصور ومقاطع الفيديو حتى تظل على اتصال بكلبك بغض النظر عن مكان وجودك في العالم.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── PACKAGES PREVIEW ── -->
+        <section class="section" style="background: var(--clr-bg-2); margin: 0;" aria-labelledby="pkg-heading">
+            <div class="section-wide">
+                <div class="text-center" data-reveal>
+                    <div class="section-label">باقاتنا</div>
+                    <h2 class="section-heading" id="pkg-heading">اختر <em>الإقامة المثالية</em></h2>
+                    <p class="section-sub" style="margin: 0 auto var(--space-l);">من الزيارات اليومية إلى الإقامات الفاخرة الممتدة — لدينا باقة لكل كلب ولكل أسلوب حياة.</p>
+                </div>
+                <div class="packages-strip">
+                    <article class="pkg-card featured" data-reveal>
+                        <span class="pkg-badge badge">⭐ الأكثر شعبية</span>
+                        <div class="pkg-icon" aria-hidden="true">👑</div>
+                        <h3 class="pkg-name">الباقة الفاخرة</h3>
+                        <p class="pkg-tagline">تجربة الرفاهية المطلقة</p>
+                        <ul class="pkg-features">
+                            <li>4 نزهات / أنشطة يومياً</li>
+                            <li>دخول إلى حديقة عشبية خاصة</li>
+                            <li>صور وتحديثات يومية</li>
+                            <li>نظام مكافآت مخصص</li>
+                            <li>أولوية الوصول للطبيب البيطري</li>
+                        </ul>
+                        <a href="packages.html#premium" class="btn btn-primary w-full">اعرف المزيد</a>
+                    </article>
+                    <article class="pkg-card" data-reveal data-delay="100">
+                        <div class="pkg-icon" aria-hidden="true">🎖️</div>
+                        <h3 class="pkg-name">الباقة الكلاسيكية</h3>
+                        <p class="pkg-tagline">أساسيات الراحة والرعاية</p>
+                        <ul class="pkg-features">
+                            <li>3 نزهات / أنشطة يومياً</li>
+                            <li>منطقة لعب داخلية</li>
+                            <li>صالة استرخاء</li>
+                            <li>جلسة عناية ونظافة</li>
+                        </ul>
+                        <a href="packages.html#classic" class="btn btn-outline w-full">اعرف المزيد</a>
+                    </article>
+                    <article class="pkg-card" data-reveal data-delay="200">
+                        <div class="pkg-icon" aria-hidden="true">☀️</div>
+                        <h3 class="pkg-name">إقامة نهارية</h3>
+                        <p class="pkg-tagline">الملاذ النهاري المثالي</p>
+                        <ul class="pkg-features">
+                            <li>نزهتان يومياً</li>
+                            <li>منطقة لعب خارجية</li>
+                            <li>مسار لياقة ورشاقة</li>
+                            <li>متعة الحفر في حفرة الرمل</li>
+                        </ul>
+                        <a href="packages.html#day" class="btn btn-outline w-full">اعرف المزيد</a>
+                    </article>
+                </div>
+                <p class="text-center mt-l" style="color: var(--clr-text-muted); font-size: 0.9rem;" data-reveal>
+                    هل تحتاج إلى شيء خاص؟ <a href="contact.html"
+                        style="color: var(--clr-gold); text-decoration: underline;">اتصل بنا للحصول على باقات مخصصة</a>
+                    مصممة خصيصاً لتلبية احتياجات كلبك الفريدة.
+                </p>
+            </div>
+        </section>
+
+        <!-- ── TESTIMONIALS ── -->
+        <section class="section" aria-labelledby="reviews-heading">
+            <div class="section-wide">
+                <div class="text-center" data-reveal>
+                    <div class="section-label">عملاء سعداء</div>
+                    <h2 class="section-heading" id="reviews-heading">ماذا يقول <em>آباء الحيوانات الأليفة</em></h2>
+                    <div class="gold-divider" style="margin: 0 auto var(--space-l);"></div>
+                </div>
+                <div class="testimonials-grid">
+                    <article class="testimonial-card" data-reveal>
+                        <div class="stars" aria-label="5 stars">★★★★★</div>
+                        <p class="testimonial-text mt-s">"منازل محبة هو أفضل قرار اتخذناه على الإطلاق لكلبنا الغولدن ريتريفر بسكويت. عامل الفريق الكلب وكأنه كلبهم. الصور اليومية كانت رائعة!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" aria-hidden="true">🐕</div>
+                            <div>
+                                <div class="author-name">Sarah L.</div>
+                                <div class="author-sub">مالكة بسكويت · غولدن ريتريفر</div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="testimonial-card" data-reveal data-delay="100">
+                        <div class="stars" aria-label="5 stars">★★★★★</div>
+                        <p class="testimonial-text mt-s">"الباقة الفاخرة تستحق كل قرش. عادت موتشي إلى المنزل سعيدة، وبمظهر حسن، ومن الواضح أنها قضت وقت حياتها في المروج!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" aria-hidden="true">🐩</div>
+                            <div>
+                                <div class="author-name">James T.</div>
+                                <div class="author-sub">مالك موتشي · بودل</div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="testimonial-card" data-reveal data-delay="200">
+                        <div class="stars" aria-label="5 stars">★★★★★</div>
+                        <p class="testimonial-text mt-s">"معرفة أن هناك طبيب بيطري متاح على مدار 24 ساعة طوال أيام الأسبوع يمنح راحة بال لا تصدق. كلبنا الأنقاذ القلق روكي لم يكن مرتاحاً هكذا من قبل في مكان إقامة!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" aria-hidden="true">🦮</div>
+                            <div>
+                                <div class="author-name">Emily C.</div>
+                                <div class="author-sub">مالكة روكي · سلالة مختلطة</div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="text-center mt-l" data-reveal>
+                    <a href="reviews.html" class="btn btn-ghost">قراءة جميع التقييمات &larr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── CTA BANNER ── -->
+        <section class="section" aria-label="Call to action">
+            <div class="section-wide">
+                <div class="cta-banner" data-reveal>
+                    <h2>هل أنت مستعد لمنح كلبك <em style="color:var(--clr-gold);">عطلة الأحلام؟</em></h2>
+                    <p>انضم إلى آلاف أصحاب الحيوانات الأليفة في هونغ كونغ الذين يثقون في "منازل محبة" لرعاية أغلى أفراد عائلاتهم.</p>
+                    <div class="cta-group">
+                        <a href="contact.html" class="btn btn-primary">احجز إقامة اليوم</a>
+                        <a href="about.html" class="btn btn-ghost">تعرف علينا</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-grid section-wide" style="max-width:1400px;margin:0 auto;">
+            <div class="footer-brand">
+                <a class="nav-logo" href="index.html" style="margin-bottom:.8rem;display:inline-flex;">
+                    <div class="nav-logo-icon" aria-hidden="true">🐾</div>
+                    منازل <span>محبة</span>
+                </a>
+                <p>فندق الكلاب الفاخر الرائد في هونغ كونغ — حيث تترك كل طبعة قدم ذكرى. نرحب بالكلاب وعائلاتها منذ عام 2017.</p>
+                <div class="footer-socials" aria-label="Social media links">
+                    <a href="#" class="footer-social-btn" aria-label="Instagram">📸</a>
+                    <a href="#" class="footer-social-btn" aria-label="Facebook">📘</a>
+                    <a href="#" class="footer-social-btn" aria-label="WhatsApp">💬</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>استكشف</h4>
+                <ul>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="facilities.html">المرافق</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="packages.html">الباقات</a></li>
+                    <li><a href="gallery.html">المعرض</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="advice.html">نصائح للحيوانات الأليفة</a></li>
+                    <li><a href="reviews.html">التقييمات</a></li>
+                    <li><a href="location.html">الموقع</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="tel:+85212345678">+852 1234 5678</a></li>
+                    <li><a href="mailto:hello@lovinghomes.hk">hello@lovinghomes.hk</a></li>
+                    <li><a href="location.html">ساي كونغ، الأقاليم الجديدة، هونغ كونغ</a></li>
+                    <li style="margin-top:.5rem; color: var(--clr-text-muted); font-size:.85rem;">مفتوح 7 أيام · 7 صباحاً - 9 مساءً
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom section-wide" style="max-width:1400px;margin:0 auto;">
+            <span>© 2025 شركة منازل محبة المحدودة. جميع الحقوق محفوظة.</span>
+            <span>صُنع بحب ❤️ من أجل الكلاب في هونغ كونغ</span>
+        </div>
+    </footer>
+
+    <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+    <script src="main.js"></script>
+</body>
+
+</html>

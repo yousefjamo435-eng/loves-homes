@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="اكتشف جميع الخدمات في منازل محبة — العناية، الرعاية البيطرية، النقل، مراقبة الحيوانات الأليفة، وباقات مخصصة للكلاب في هونغ كونغ." />
+    <title>الخدمات | فندق منازل محبة للكلاب · هونغ كونغ</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .services-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse 70% 50% at 70% 0%, rgba(201, 168, 76, 0.14), transparent 55%),
+                linear-gradient(160deg, #0d1117, #131820);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: var(--space-l);
+        }
+
+        .service-card {
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-l);
+            overflow: hidden;
+            transition: transform var(--trans), box-shadow var(--trans), border-color var(--trans);
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card);
+            border-color: rgba(201, 168, 76, 0.45);
+        }
+
+        .service-card-header {
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(201, 168, 76, 0.1) 0%, rgba(58, 123, 213, 0.06) 100%);
+            border-bottom: 1px solid var(--clr-border);
+        }
+
+        .service-card-icon {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+            display: block;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .service-card-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--clr-gold);
+        }
+
+        .service-card-body {
+            padding: 1.5rem;
+        }
+
+        .service-card-desc {
+            font-size: 0.9rem;
+            color: var(--clr-text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+        }
+
+        .service-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-features li {
+            font-size: 0.85rem;
+            color: var(--clr-text-muted);
+            padding: 0.3rem 0;
+            display: flex;
+            gap: 0.5rem;
+            align-items: flex-start;
+        }
+
+        .service-features li::before {
+            content: '✦';
+            color: var(--clr-gold);
+            font-size: 0.6rem;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .process-steps {
+            counter-reset: step;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-l);
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -1.5rem;
+            top: 1.2rem;
+            color: var(--clr-gold);
+            font-size: 1.4rem;
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .step-num {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--clr-gold), var(--clr-gold-dark));
+            color: var(--clr-text-dark);
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.35);
+        }
+
+        .step-title {
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .step-text {
+            font-size: 0.85rem;
+            color: var(--clr-text-muted);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 560px) {
+            .process-step::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+    <nav class="navbar" role="navigation" aria-label="التنقل الرئيسي">
+        <a class="nav-logo" href="index.html">
+            <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="about.html">من نحن</a></li>
+            <li><a href="facilities.html">المرافق</a></li>
+            <li><a href="services.html" class="active">الخدمات</a></li>
+            <li><a href="packages.html">الباقات</a></li>
+            <li><a href="gallery.html">المعرض</a></li>
+            <li><a href="advice.html">نصائح</a></li>
+            <li><a href="reviews.html">التقييمات</a></li>
+            <li><a href="location.html">الموقع</a></li>
+            <li><a href="contact.html" class="nav-cta">احجز الآن</a></li>
+        </ul>
+        <button class="hamburger" aria-label="تبديل القائمة"
+            aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="mobile-menu" role="dialog"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a
+            href="facilities.html">المرافق</a><a href="services.html">الخدمات</a><a
+            href="packages.html">الباقات</a><a href="gallery.html">المعرض</a><a href="advice.html">نصائح</a><a
+            href="reviews.html">التقييمات</a><a href="location.html">الموقع</a><a href="contact.html"
+            class="btn btn-primary mt-m">احجز الآن</a></div>
+
+    <main id="main-content" class="page-wrapper">
+        <section class="page-hero" aria-label="Services hero">
+            <div class="services-hero-bg" aria-hidden="true"></div>
+            <div style="position:relative;z-index:1;text-align:center;">
+                <div class="section-label">كل ما يحتاجه كلبك</div>
+                <h1 class="page-hero-title"><em>خدماتنا</em></h1>
+                <p class="page-hero-sub">خدمات شاملة واحترافية مصممة للحفاظ على صحة كلبك وسعادته وتدليله — من الأنف إلى الذيل.</p>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="section" aria-labelledby="services-heading">
+            <div class="section-wide">
+                <div class="text-center mb-l" data-reveal>
+                    <div class="section-label">ماذا نقدم</div>
+                    <h2 class="section-heading" id="services-heading"><em>رعاية شاملة</em> للكلاب</h2>
+                    <div class="gold-divider" style="margin: 0 auto;"></div>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card" data-reveal>
+                        <div class="service-card-header">
+                            <span class="service-card-icon" aria-hidden="true">🛏️</span>
+                            <h3 class="service-card-title">إقامة فاخرة</h3>
+                        </div>
+                        <div class="service-card-body">
+                            <p class="service-card-desc">إقامات ليلية وممتدة فاخرة في أجنحتنا المجهزة بشكل جميل. ينام كلبك براحة مع مراقبة على مدار 24/7.</p>
+                            <ul class="service-features">
+                                <li>أجنحة فردية يمكن التحكم في مناخها</li>
+                                <li>أسرّة طبية فاخرة</li>
+                                <li>تلفزيون وصوت محيطي</li>
+                                <li>وصول مباشر لكاميرات المراقبة على مدار 24/7 للآباء</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="service-card" data-reveal data-delay="80">
+                        <div class="service-card-header">
+                            <span class="service-card-icon" aria-hidden="true">✂️</span>
+                            <h3 class="service-card-title">عناية وسبا</h3>
+                        </div>
+                        <div class="service-card-body">
+                            <p class="service-card-desc">يقدم صالون العناية الخاص بنا تصفيفاً واستحماماً وعلاجات صحية ذات مستوى عالمي لجميع السلالات وأنواع المعاطف.</p>
+                            <ul class="service-features">
+                                <li>قصات وتصفيفات خاصة بالسلالة</li>
+                                <li>علاجات الاستحمام بالروائح</li>
+                                <li>تقليم الأظافر والعناية بالأذن والأسنان</li>
+                                <li>ماسك التوت الأزرق للوجه وتدليك الكفوف</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="service-card" data-reveal data-delay="160">
+                        <div class="service-card-header">
+                            <span class="service-card-icon" aria-hidden="true">🩺</span>
+                            <h3 class="service-card-title">خدمات بيطرية</h3>
+                        </div>
+                        <div class="service-card-body">
+                            <p class="service-card-desc">يتوفر طبيب بيطري مرخص على مدار الساعة. من الفحوصات الصحية إلى الرعاية العاجلة، يتم تلبية الاحتياجات الطبية لكلبك دائماً.</p>
+                            <ul class="service-features">
+                                <li>طبيب بيطري مرخص متاح على مدار 24/7</li>
+                                <li>تقارير مراقبة صحية يومية</li>
+                                <li>إعطاء الأدوية</li>
+                                <li>تنسيق رعاية الطوارئ</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="service-card" data-reveal data-delay="240">
+                        <div class="service-card-header">
+                            <span class="service-card-icon" aria-hidden="true">🚐</span>
+                            <h3 class="service-card-title">خدمة النقل</h3>
+                        </div>
+                        <div class="service-card-body">
+                            <p class="service-card-desc">خدمة توصيل مريحة ومكيفة من الباب إلى الباب عبر منطقة هونغ كونغ، لكي يسافر كلبك بأمان وبدون أي توتر.</p>
+                            <ul class="service-features">
+                                <li>مركبات مكيفة وآمنة للكلاب</li>
+                                <li>رحلات متتبعة بنظام تحديد المواقع GPS</li>
+                                <li>سائقون ذوو خبرة ومدربون</li>
+                                <li>جدولة مرنة</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="service-card" data-reveal data-delay="320">
+                        <div class="service-card-header">
+                            <span class="service-card-icon" aria-hidden="true">📹</span>
+                            <h3 class="service-card-title">مراقبة الحيوانات الأليفة</h3>
+                        </div>
+                        <div class="service-card-body">
+                            <p class="service-card-desc">ابقَ على اتصال بكلبك من خلال التحديثات اليومية للصور ومقاطع الفيديو، والوصول المباشر للكاميرا إلى مناطق الأجنحة — راحة البال من أي مكان في العالم.</p>
+                            <ul class="service-features">
+                                <li>تقارير يومية بالصور ومقاطع الفيديو</li>
+                                <li>سجلات الوجبات والأنشطة</li>
+                                <li>ملاحظات السلوك من مقدمي الرعاية</li>
+                                <li>مراسلة فورية مع مقدم الرعاية الخاص بك</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="service-card" data-reveal data-delay="400">
+                        <div class="service-card-header">
+                            <span class="service-card-icon" aria-hidden="true">🌲</span>
+                            <h3 class="service-card-title">مشيات في الغابة وأنشطة</h3>
+                        </div>
+                        <div class="service-card-body">
+                            <p class="service-card-desc">نزهات غابات تحت الإشراف، لعب في المروج، مسارات رشاقة وأنشطة إثرائية للحفاظ على كل كلب نشطاً بدنياً ومحفزاً عقلياً طوال إقامته.</p>
+                            <ul class="service-features">
+                                <li>مشيات خارجية يومية تحت الإشراف</li>
+                                <li>استكشاف مسارات الطبيعة</li>
+                                <li>دورات الرشاقة واللياقة البدنية</li>
+                                <li>ألعاب الإثراء والشم</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Process -->
+        <section class="section" style="background:var(--clr-bg-2);margin:0;" aria-labelledby="process-heading">
+            <div class="section-wide">
+                <div class="text-center" data-reveal>
+                    <div class="section-label">بسيط وسهل</div>
+                    <h2 class="section-heading" id="process-heading">كيفية <em>الحجز</em></h2>
+                    <p class="section-sub" style="margin: 0 auto var(--space-l);">حجز مكان لكلبك في منازل محبة يستغرق أقل من 5 دقائق.</p>
+                </div>
+                <div class="process-steps">
+                    <div class="process-step" data-reveal>
+                        <div class="step-num">1</div>
+                        <div class="step-title">اختر باقة</div>
+                        <p class="step-text">تصفح باقاتنا الفاخرة أو الكلاسيكية أو باقات الإقامة النهارية واعثر على ما يناسب احتياجات كلبك وأسلوب حياته تماماً.</p>
+                    </div>
+                    <div class="process-step" data-reveal data-delay="100">
+                        <div class="step-num">2</div>
+                        <div class="step-title">اتصل بنا</div>
+                        <p class="step-text">تواصل معنا عبر نموذج الاتصال الخاص بنا، أو الهاتف أو واتساب للتحقق من التوفر ومناقشة المتطلبات الخاصة لكلبك.</p>
+                    </div>
+                    <div class="process-step" data-reveal data-delay="200">
+                        <div class="step-num">3</div>
+                        <div class="step-title">تأكيد الإقامة</div>
+                        <p class="step-text">احصل على عرض أسعار مخصص، وأكد حجزك، وقم بترتيب تفاصيل النقل أو النزول مع فريقنا.</p>
+                    </div>
+                    <div class="process-step" data-reveal data-delay="300">
+                        <div class="step-num">4</div>
+                        <div class="step-title">استرخ واستمتع</div>
+                        <p class="step-text">يسجل كلبك الدخول ويبدأ في الاستمتاع بإقامته الفاخرة بينما تتلقى أنت تحديثات يومية من فريق الرعاية لدينا.</p>
+                    </div>
+                </div>
+                <div class="text-center mt-l" data-reveal>
+                    <a href="packages.html" class="btn btn-primary">شاهد باقاتنا</a>
+                    <a href="contact.html" class="btn btn-ghost" style="margin-left:1rem;">تواصل معنا</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-grid section-wide" style="max-width:1400px;margin:0 auto;">
+            <div class="footer-brand"><a class="nav-logo" href="index.html"
+                    style="margin-bottom:.8rem;display:inline-flex;">
+                    <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+                </a>
+                <p>فندق الكلاب الفاخر الرائد في هونغ كونغ.</p>
+                <div class="footer-socials"><a href="#" class="footer-social-btn" aria-label="Instagram">📸</a><a
+                        href="#" class="footer-social-btn" aria-label="Facebook">📘</a><a href="#"
+                        class="footer-social-btn" aria-label="WhatsApp">💬</a></div>
+            </div>
+            <div class="footer-col">
+                <h4>استكشف</h4>
+                <ul>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="facilities.html">المرافق</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="packages.html">الباقات</a></li>
+                    <li><a href="gallery.html">المعرض</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="advice.html">نصائح للحيوانات الأليفة</a></li>
+                    <li><a href="reviews.html">التقييمات</a></li>
+                    <li><a href="location.html">الموقع</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="tel:+85212345678">+852 1234 5678</a></li>
+                    <li><a href="mailto:hello@lovinghomes.hk">hello@lovinghomes.hk</a></li>
+                    <li><a href="location.html">ساي كونغ، هونغ كونغ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom section-wide" style="max-width:1400px;margin:0 auto;"><span>&copy; 2025 Loving Homes
+                Ltd.</span><span>صُنع بحب ❤️ من أجل الكلاب</span></div>
+    </footer>
+    <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+    <script src="main.js"></script>
+</body>
+
+</html>

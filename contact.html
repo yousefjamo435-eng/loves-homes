@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="اتصل بفندق منازل محبة للكلاب في هونغ كونغ. احجز إقامة، اطلب المزيد من المعلومات، أو تواصل معنا بشأن الباقات والخدمات المخصصة." />
+    <title>اتصل بنا | فندق منازل محبة للكلاب · هونغ كونغ</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .contact-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201, 168, 76, 0.15), transparent 55%),
+                linear-gradient(160deg, #0d1117, #131820);
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: var(--space-xl);
+            align-items: start;
+        }
+
+        @media (max-width: 860px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Contact Form Card */
+        .form-card {
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-l);
+            padding: 2.5rem;
+        }
+
+        .form-card h2 {
+            font-family: var(--font-serif);
+            font-size: 1.7rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-card p {
+            color: var(--clr-text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .form-success {
+            display: none;
+            padding: 1rem 1.4rem;
+            border-radius: var(--radius-m);
+            background: rgba(86, 211, 100, 0.12);
+            border: 1px solid rgba(86, 211, 100, 0.3);
+            color: #56d364;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        /* Contact Sidebar */
+        .contact-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-m);
+        }
+
+        .contact-info-card {
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-l);
+            padding: 1.5rem;
+        }
+
+        .contact-info-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--clr-gold);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-detail-icon {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .contact-detail-text {
+            font-size: 0.88rem;
+            color: var(--clr-text-muted);
+        }
+
+        .contact-detail-text a {
+            color: var(--clr-gold);
+        }
+
+        .contact-detail-text strong {
+            display: block;
+            color: var(--clr-text);
+            font-size: 0.82rem;
+            margin-bottom: 0.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        /* Pkg selector overlay */
+        .pkg-quick {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.8rem;
+        }
+
+        .pkg-radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--clr-border);
+            background: var(--clr-surface-2);
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all var(--trans);
+        }
+
+        .pkg-radio-label:hover {
+            border-color: rgba(201, 168, 76, 0.6);
+        }
+
+        .pkg-radio-label input[type="radio"] {
+            accent-color: var(--clr-gold);
+        }
+
+        .pkg-radio-label input[type="radio"]:checked+span {
+            color: var(--clr-gold);
+        }
+
+        /* WhatsApp CTA */
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.9rem;
+            border-radius: var(--radius-m);
+            background: #25d366;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            width: 100%;
+            transition: background var(--trans), transform var(--trans);
+        }
+
+        .whatsapp-btn:hover {
+            background: #1fb358;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+    <nav class="navbar" role="navigation" aria-label="التنقل الرئيسي">
+        <a class="nav-logo" href="index.html">
+            <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="about.html">من نحن</a></li>
+            <li><a href="facilities.html">المرافق</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="packages.html">الباقات</a></li>
+            <li><a href="gallery.html">المعرض</a></li>
+            <li><a href="advice.html">نصائح</a></li>
+            <li><a href="reviews.html">التقييمات</a></li>
+            <li><a href="location.html">الموقع</a></li>
+            <li><a href="contact.html" class="nav-cta active">احجز الآن</a></li>
+        </ul>
+        <button class="hamburger" aria-label="تبديل القائمة"
+            aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="mobile-menu" role="dialog"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a
+            href="facilities.html">المرافق</a><a href="services.html">الخدمات</a><a
+            href="packages.html">الباقات</a><a href="gallery.html">المعرض</a><a href="advice.html">نصائح</a><a
+            href="reviews.html">التقييمات</a><a href="location.html">الموقع</a><a href="contact.html"
+            class="btn btn-primary mt-m">احجز الآن</a></div>
+
+    <main id="main-content" class="page-wrapper">
+        <section class="page-hero" style="min-height:300px;" aria-label="Contact hero">
+            <div class="contact-hero-bg" aria-hidden="true"></div>
+            <div style="position:relative;z-index:1;text-align:center;">
+                <div class="section-label">لنتحدث</div>
+                <h1 class="page-hero-title">اتصل و<em>احجز</em></h1>
+                <p class="page-hero-sub">هل أنت مستعد لمنح كلبك إقامة لا تُنسى؟ تواصل معنا — نود الترحيب بضيفنا من عائلتك ذات الفراء.</p>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="contact-heading">
+            <div class="section-wide">
+                <div class="contact-layout">
+
+                    <!-- Form -->
+                    <div class="form-card" data-reveal>
+                        <h2 id="contact-heading">أرسل لنا <em style="color:var(--clr-gold);">رسالة</em></h2>
+                        <p>املأ النموذج أدناه وسيقوم فريقنا بالرد عليك في غضون بضع ساعات.</p>
+
+                        <form data-form action="#" method="POST" novalidate aria-label="Contact and booking form">
+                            <div class="form-row mb-m">
+                                <div class="form-group">
+                                    <label for="owner-name">اسمك <span aria-hidden="true">*</span></label>
+                                    <input type="text" id="owner-name" name="owner_name" required
+                                        placeholder="على سبيل المثال: سارة" autocomplete="name" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="owner-email">البريد الإلكتروني <span aria-hidden="true">*</span></label>
+                                    <input type="email" id="owner-email" name="email" required
+                                        placeholder="hello@example.com" autocomplete="email" />
+                                </div>
+                            </div>
+
+                            <div class="form-row mb-m">
+                                <div class="form-group">
+                                    <label for="phone">الهاتف / واتساب</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+852 XXXX XXXX"
+                                        autocomplete="tel" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="dog-name">اسم الكلب <span aria-hidden="true">*</span></label>
+                                    <input type="text" id="dog-name" name="dog_name" required
+                                        placeholder="على سبيل المثال: بسكويت" />
+                                </div>
+                            </div>
+
+                            <div class="form-row mb-m">
+                                <div class="form-group">
+                                    <label for="dog-breed">السلالة</label>
+                                    <input type="text" id="dog-breed" name="dog_breed"
+                                        placeholder="على سبيل المثال: غولدن ريتريفر" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="dog-age">عمر الكلب</label>
+                                    <select id="dog-age" name="dog_age">
+                                        <option value="">اختر الفئة العمرية</option>
+                                        <option>جرو (0-1 سنة)</option>
+                                        <option>شاب (1-3 سنوات)</option>
+                                        <option>بالغ (3-8 سنوات)</option>
+                                        <option>كبير في السن (8+ سنوات)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-m">
+                                <label>الباقة المفضلة</label>
+                                <div class="pkg-quick">
+                                    <label class="pkg-radio-label"><input type="radio" name="package"
+                                            value="premium" /><span>👑 الفاخرة</span></label>
+                                    <label class="pkg-radio-label"><input type="radio" name="package"
+                                            value="classic" /><span>🎖️ الكلاسيكية</span></label>
+                                    <label class="pkg-radio-label"><input type="radio" name="package"
+                                            value="day" /><span>☀️ إقامة نهارية</span></label>
+                                    <label class="pkg-radio-label"><input type="radio" name="package"
+                                            value="custom" /><span>🎨 مخصصة</span></label>
+                                    <label class="pkg-radio-label"><input type="radio" name="package"
+                                            value="unsure" /><span>لست متأكداً بعد</span></label>
+                                </div>
+                            </div>
+
+                            <div class="form-row mb-m">
+                                <div class="form-group">
+                                    <label for="checkin">تاريخ تسجيل الدخول المفضل</label>
+                                    <input type="date" id="checkin" name="checkin" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkout">تاريخ المغادرة المفضل</label>
+                                    <input type="date" id="checkout" name="checkout" />
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-m">
+                                <label for="enquiry-type">نوع الاستفسار</label>
+                                <select id="enquiry-type" name="enquiry_type">
+                                    <option value="">اختر نوع الاستفسار</option>
+                                    <option>حجز إقامة (Boarding)</option>
+                                    <option>حجز إقامة نهارية</option>
+                                    <option>موعد عناية بالكلب (Grooming)</option>
+                                    <option>طلب نقل (Transport)</option>
+                                    <option>استفسار عن باقة مخصصة</option>
+                                    <option>سؤال عام</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-m">
+                                <label for="special-req">متطلبات خاصة أو معلومات إضافية</label>
+                                <textarea id="special-req" name="special_req" rows="4"
+                                    placeholder="أخبرنا عن أي احتياجات غذائية، أو ظروف صحية، أو متطلبات أدوية، أو أي شيء آخر يجب أن نعرفه عن كلبك..."></textarea>
+                            </div>
+
+                            <div class="form-group mb-m" style="flex-direction:row;align-items:flex-start;gap:.8rem;">
+                                <input type="checkbox" id="transport" name="transport"
+                                    style="width:auto;margin-top:3px;accent-color:var(--clr-gold);"
+                                    aria-describedby="transport-label" />
+                                <label id="transport-label" for="transport"
+                                    style="font-size:.88rem;color:var(--clr-text-muted);cursor:pointer;">
+                                    أود الاستفسار عن خدمة <strong style="color:var(--clr-text);">النقل من وإلى الباب</strong>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-full" style="justify-content:center;">
+                                إرسال الاستفسار 🐾
+                            </button>
+                            <div class="form-success" role="alert">
+                                ✅ شكراً لك! تم إرسال رسالتك. سيتواصل معك فريقنا في غضون بضع ساعات.
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="contact-sidebar" data-reveal data-delay="120">
+                        <!-- Quick contact -->
+                        <div class="contact-info-card">
+                            <h3>📞 اتصال سريع</h3>
+                            <div class="contact-detail">
+                                <span class="contact-detail-icon">📞</span>
+                                <div class="contact-detail-text">
+                                    <strong>الهاتف</strong>
+                                    <a href="tel:+85212345678">+852 1234 5678</a>
+                                </div>
+                            </div>
+                            <div class="contact-detail">
+                                <span class="contact-detail-icon">📧</span>
+                                <div class="contact-detail-text">
+                                    <strong>البريد الإلكتروني</strong>
+                                    <a href="mailto:hello@lovinghomes.hk">hello@lovinghomes.hk</a>
+                                </div>
+                            </div>
+                            <div class="contact-detail">
+                                <span class="contact-detail-icon">📍</span>
+                                <div class="contact-detail-text">
+                                    <strong>الموقع</strong>
+                                    12 Hoi Pong Road, Sai Kung<br />New Territories, Hong Kong
+                                </div>
+                            </div>
+                            <a href="#" class="whatsapp-btn mt-m" aria-label="Chat with us on WhatsApp">
+                                💬 تواصل عبر واتساب
+                            </a>
+                        </div>
+
+                        <!-- Hours -->
+                        <div class="contact-info-card">
+                            <h3>🕐 ساعات الاستجابة</h3>
+                            <p style="font-size:.87rem;color:var(--clr-text-muted);line-height:1.8;">
+                                يستجيب فريقنا للاستفسارات <strong style="color:var(--clr-text);">7 أيام في الأسبوع،<br>8 صباحاً - 8 مساءً</strong>.<br /><br />بالنسبة للأمور العاجلة المتعلقة بكلب موجود حالياً في رعايتنا، يتوفر خط الطوارئ الخاص بنا على مدار الساعة 24/7.
+                            </p>
+                            <div class="contact-detail mt-m">
+                                <span class="contact-detail-icon">⏱️</span>
+                                <div class="contact-detail-text">
+                                    <strong>متوسط وقت الاستجابة</strong>
+                                    خلال 2-4 ساعات أثناء أوقات العمل
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Why contact us -->
+                        <div class="contact-info-card">
+                            <h3>💬 ماذا تتوقع</h3>
+                            <div class="contact-detail">
+                                <span class="contact-detail-icon">✅</span>
+                                <div class="contact-detail-text">سيقوم أحد أعضاء الفريق الودودين بمراجعة استفسارك وتقديم استجابة مخصصة لك</div>
+                            </div>
+                            <div class="contact-detail">
+                                <span class="contact-detail-icon">📋</span>
+                                <div class="contact-detail-text">سنؤكد التوافر، ونناقش الاحتياجات المحددة لكلبك، ونقترح أفضل باقة</div>
+                            </div>
+                            <div class="contact-detail">
+                                <span class="contact-detail-icon">💰</span>
+                                <div class="contact-detail-text">سوف تتلقى عرض أسعار شفاف بدون رسوم خفية
+                                </div>
+                            </div>
+                            <div class="contact-detail">
+                                <span class="contact-detail-icon">🐾</span>
+                                <div class="contact-detail-text">يتم تأكيد إقامة كلبك بمجرد استلام العربون
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social links -->
+                        <div class="contact-info-card">
+                            <h3>🌐 تابعنا</h3>
+                            <p style="font-size:.87rem;color:var(--clr-text-muted);margin-bottom:1rem;">شاهد التحديثات اليومية والصور الرائعة لضيوفنا على وسائل التواصل الاجتماعي.</p>
+                            <div style="display:flex;gap:.75rem;">
+                                <a href="#" class="footer-social-btn" aria-label="Instagram" title="Instagram">📸</a>
+                                <a href="#" class="footer-social-btn" aria-label="Facebook" title="Facebook">📘</a>
+                                <a href="#" class="footer-social-btn" aria-label="YouTube" title="YouTube">📺</a>
+                                <a href="#" class="footer-social-btn" aria-label="WhatsApp" title="WhatsApp">💬</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-grid section-wide" style="max-width:1400px;margin:0 auto;">
+            <div class="footer-brand"><a class="nav-logo" href="index.html"
+                    style="margin-bottom:.8rem;display:inline-flex;">
+                    <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+                </a>
+                <p>فندق الكلاب الفاخر الرائد في هونغ كونغ.</p>
+                <div class="footer-socials"><a href="#" class="footer-social-btn" aria-label="Instagram">📸</a><a
+                        href="#" class="footer-social-btn" aria-label="Facebook">📘</a><a href="#"
+                        class="footer-social-btn" aria-label="WhatsApp">💬</a></div>
+            </div>
+            <div class="footer-col">
+                <h4>استكشف</h4>
+                <ul>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="facilities.html">المرافق</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="packages.html">الباقات</a></li>
+                    <li><a href="gallery.html">المعرض</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="advice.html">نصائح للحيوانات الأليفة</a></li>
+                    <li><a href="reviews.html">التقييمات</a></li>
+                    <li><a href="location.html">الموقع</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="tel:+85212345678">+852 1234 5678</a></li>
+                    <li><a href="mailto:hello@lovinghomes.hk">hello@lovinghomes.hk</a></li>
+                    <li><a href="location.html">ساي كونغ، هونغ كونغ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom section-wide" style="max-width:1400px;margin:0 auto;"><span>&copy; 2025 Loving Homes
+                Ltd.</span><span>صُنع بحب ❤️ من أجل الكلاب</span></div>
+    </footer>
+    <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+    <script src="main.js"></script>
+</body>
+
+</html>

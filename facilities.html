@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="اكتشف مرافق منازل محبة ذات المستوى العالمي — أجنحة فاخرة، صالون عناية، مروج خارجية، منطقة لعب داخلية، مشي في الغابة والمزيد." />
+    <title>المرافق | فندق منازل محبة للكلاب · هونغ كونغ</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .facilities-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse 80% 60% at 30% 10%, rgba(58, 123, 213, 0.14) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(201, 168, 76, 0.12) 0%, transparent 55%),
+                linear-gradient(160deg, #0d1117, #131820);
+        }
+
+        .facility-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-l);
+            align-items: center;
+            padding: var(--space-l) 0;
+        }
+
+        .facility-showcase.reverse {
+            direction: rtl;
+        }
+
+        .facility-showcase.reverse>* {
+            direction: ltr;
+        }
+
+        .facility-visual {
+            border-radius: var(--radius-l);
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--clr-surface), var(--clr-surface-2));
+            border: 1px solid var(--clr-border);
+            aspect-ratio: 16/10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .facility-visual-icon {
+            font-size: 7rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .facility-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(at center, rgba(201, 168, 76, 0.08), transparent 70%);
+        }
+
+        .facility-content h3 {
+            font-family: var(--font-serif);
+            font-size: 1.9rem;
+            color: var(--clr-text);
+            margin-bottom: 0.8rem;
+        }
+
+        .facility-content h3 em {
+            color: var(--clr-gold);
+        }
+
+        .facility-content p {
+            color: var(--clr-text-muted);
+            line-height: 1.85;
+            margin-bottom: 1.2rem;
+        }
+
+        .facility-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .facility-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--clr-text-muted);
+            font-size: 0.9rem;
+        }
+
+        .facility-list li .check {
+            color: var(--clr-gold);
+            font-size: 0.85rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .sep-line {
+            border: none;
+            border-top: 1px solid var(--clr-border);
+            margin: var(--space-l) 0;
+        }
+
+        @media (max-width: 760px) {
+
+            .facility-showcase,
+            .facility-showcase.reverse {
+                grid-template-columns: 1fr;
+                direction: ltr;
+            }
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-m);
+        }
+
+        .amenity-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.2rem;
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-m);
+            transition: border-color var(--trans), transform var(--trans);
+        }
+
+        .amenity-pill:hover {
+            border-color: rgba(201, 168, 76, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .amenity-pill-icon {
+            font-size: 1.4rem;
+        }
+
+        .amenity-pill-text {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--clr-text);
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+    <nav class="navbar" role="navigation" aria-label="التنقل الرئيسي">
+        <a class="nav-logo" href="index.html">
+            <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="about.html">من نحن</a></li>
+            <li><a href="facilities.html" class="active">المرافق</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="packages.html">الباقات</a></li>
+            <li><a href="gallery.html">المعرض</a></li>
+            <li><a href="advice.html">نصائح</a></li>
+            <li><a href="reviews.html">التقييمات</a></li>
+            <li><a href="location.html">الموقع</a></li>
+            <li><a href="contact.html" class="nav-cta">احجز الآن</a></li>
+        </ul>
+        <button class="hamburger" aria-label="تبديل القائمة"
+            aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="mobile-menu" role="dialog"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a
+            href="facilities.html">المرافق</a><a href="services.html">الخدمات</a><a
+            href="packages.html">الباقات</a><a href="gallery.html">المعرض</a><a href="advice.html">نصائح</a><a
+            href="reviews.html">التقييمات</a><a href="location.html">الموقع</a><a href="contact.html"
+            class="btn btn-primary mt-m">احجز الآن</a></div>
+
+    <main id="main-content" class="page-wrapper">
+        <section class="page-hero" aria-label="Facilities hero">
+            <div class="facilities-hero-bg" aria-hidden="true"></div>
+            <div style="position:relative;z-index:1;text-align:center;">
+                <div class="section-label">World-Class Amenities</div>
+                <h1 class="page-hero-title">Our <em>المرافق</em></h1>
+                <p class="page-hero-sub">Purpose-built for canine comfort, safety, and joy — every space at Loving Homes
+                    is designed with your dog in mind.</p>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="fac-heading">
+            <div class="section-wide">
+                <!-- Luxury Suites -->
+                <div class="facility-showcase" data-reveal>
+                    <div class="facility-visual">
+                        <div class="facility-visual-icon" aria-hidden="true">🛏️</div>
+                    </div>
+                    <div class="facility-content">
+                        <div class="section-label">Accommodation</div>
+                        <h3 id="fac-heading">Luxury <em>Suites</em></h3>
+                        <p>Our spacious suites are designed to feel like home. Each room features premium bedding, a
+                            relaxation zone, and state-of-the-art climate control — so your dog is always perfectly
+                            comfortable.</p>
+                        <ul class="facility-list">
+                            <li><span class="check">✦</span> Underfloor radiant heating and cooling system</li>
+                            <li><span class="check">✦</span> Flat-screen TV with calming nature programmes</li>
+                            <li><span class="check">✦</span> Premium orthopedic mattresses and blankets</li>
+                            <li><span class="check">✦</span> Individual CCTV monitoring 24/7</li>
+                            <li><span class="check">✦</span> Personalised name plaques and décor</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="sep-line" />
+                <!-- Grooming Salon -->
+                <div class="facility-showcase reverse" data-reveal>
+                    <div class="facility-visual">
+                        <div class="facility-visual-icon" aria-hidden="true">✂️</div>
+                    </div>
+                    <div class="facility-content">
+                        <div class="section-label">Beauty &amp; Wellness</div>
+                        <h3>Professional <em>Grooming Salon</em></h3>
+                        <p>Our boutique grooming salon is equipped with professional-grade tools and operated by
+                            certified international groomers. We offer everything from quick baths to full
+                            breed-standard styling.</p>
+                        <ul class="facility-list">
+                            <li><span class="check">✦</span> Full bath, dry, and style sessions</li>
+                            <li><span class="check">✦</span> Breed-specific cuts and trim</li>
+                            <li><span class="check">✦</span> Nail trimming and ear cleaning</li>
+                            <li><span class="check">✦</span> Aromatherapy and de-stress treatments</li>
+                            <li><span class="check">✦</span> Dental hygiene services</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="sep-line" />
+                <!-- Outdoor Meadows -->
+                <div class="facility-showcase" data-reveal>
+                    <div class="facility-visual">
+                        <div class="facility-visual-icon" aria-hidden="true">🌿</div>
+                    </div>
+                    <div class="facility-content">
+                        <div class="section-label">Outdoor Spaces</div>
+                        <h3>Secure <em>Outdoor Meadows</em></h3>
+                        <p>Set against the stunning natural backdrop of Sai Kung, our sprawling outdoor meadows provide
+                            safe, supervised freedom for dogs to run, explore, and socialise.</p>
+                        <ul class="facility-list">
+                            <li><span class="check">✦</span> Fully enclosed, double-gated perimeter</li>
+                            <li><span class="check">✦</span> Natural grass and shaded rest areas</li>
+                            <li><span class="check">✦</span> Private lawn sections for shy or anxious dogs</li>
+                            <li><span class="check">✦</span> Agility and fitness trail equipment</li>
+                            <li><span class="check">✦</span> Sand digging pit for enrichment</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="sep-line" />
+                <!-- Indoor Play -->
+                <div class="facility-showcase reverse" data-reveal>
+                    <div class="facility-visual">
+                        <div class="facility-visual-icon" aria-hidden="true">🎾</div>
+                    </div>
+                    <div class="facility-content">
+                        <div class="section-label">Indoor Fun</div>
+                        <h3>Indoor <em>Play Barn</em></h3>
+                        <p>Our climate-controlled indoor play barn is the perfect all-weather destination. Packed with
+                            stimulating toys, tunnels, and obstacles, it's a hive of activity and joy every day.</p>
+                        <ul class="facility-list">
+                            <li><span class="check">✦</span> Tunnel systems and soft-play zones</li>
+                            <li><span class="check">✦</span> Puzzle feeders and enrichment toys</li>
+                            <li><span class="check">✦</span> Dog-safe padded flooring throughout</li>
+                            <li><span class="check">✦</span> Supervised socialisation groups</li>
+                            <li><span class="check">✦</span> Relaxation room with calming music</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="sep-line" />
+                <!-- Forest Walks -->
+                <div class="facility-showcase" data-reveal>
+                    <div class="facility-visual">
+                        <div class="facility-visual-icon" aria-hidden="true">🌲</div>
+                    </div>
+                    <div class="facility-content">
+                        <div class="section-label">Adventure Activity</div>
+                        <h3>Forest <em>Walks &amp; Trails</em></h3>
+                        <p>Sai Kung's breathtaking countryside is right on our doorstep. Our supervised forest walk
+                            programme takes dogs on sensory-rich adventures through nature — promoting mental and
+                            physical wellbeing.</p>
+                        <ul class="facility-list">
+                            <li><span class="check">✦</span> Fully supervised by certified handlers</li>
+                            <li><span class="check">✦</span> Multiple trail lengths for all fitness levels</li>
+                            <li><span class="check">✦</span> Insurance covered and safety briefed</li>
+                            <li><span class="check">✦</span> Nature scent and enrichment stops</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Amenities Grid -->
+        <section class="section" style="background:var(--clr-bg-2);margin:0;" aria-labelledby="amenities-heading">
+            <div class="section-wide">
+                <div class="text-center" data-reveal>
+                    <div class="section-label">And More…</div>
+                    <h2 class="section-heading" id="amenities-heading">All <em>Amenities</em> at a Glance</h2>
+                </div>
+                <div class="amenities-grid mt-l">
+                    <div class="amenity-pill" data-reveal><span class="amenity-pill-icon">🚐</span><span
+                            class="amenity-pill-text">Pickup &amp; Drop-Off Transport</span></div>
+                    <div class="amenity-pill" data-reveal data-delay="50"><span class="amenity-pill-icon">🩺</span><span
+                            class="amenity-pill-text">24/7 Veterinary On-Call</span></div>
+                    <div class="amenity-pill" data-reveal data-delay="100"><span
+                            class="amenity-pill-icon">📹</span><span class="amenity-pill-text">Pet Monitoring
+                            Cameras</span></div>
+                    <div class="amenity-pill" data-reveal data-delay="150"><span
+                            class="amenity-pill-icon">📸</span><span class="amenity-pill-text">Daily Photo &amp; Video
+                            Updates</span></div>
+                    <div class="amenity-pill" data-reveal data-delay="200"><span
+                            class="amenity-pill-icon">🍽️</span><span class="amenity-pill-text">Custom Meal
+                            Preparation</span></div>
+                    <div class="amenity-pill" data-reveal data-delay="250"><span
+                            class="amenity-pill-icon">💊</span><span class="amenity-pill-text">Medication
+                            Administration</span></div>
+                    <div class="amenity-pill" data-reveal data-delay="300"><span
+                            class="amenity-pill-icon">🏋️</span><span class="amenity-pill-text">Fitness &amp; Agility
+                            Trail</span></div>
+                    <div class="amenity-pill" data-reveal data-delay="350"><span
+                            class="amenity-pill-icon">🏖️</span><span class="amenity-pill-text">Sand Digging Pit</span>
+                    </div>
+                </div>
+                <div class="text-center mt-l" data-reveal>
+                    <a href="contact.html" class="btn btn-primary">Book a Facility Tour</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-grid section-wide" style="max-width:1400px;margin:0 auto;">
+            <div class="footer-brand"><a class="nav-logo" href="index.html"
+                    style="margin-bottom:.8rem;display:inline-flex;">
+                    <div class="nav-logo-icon">🐾</div>منازل <span>محبة</span>
+                </a>
+                <p>فندق الكلاب الفاخر الرائد في هونغ كونغ.</p>
+                <div class="footer-socials"><a href="#" class="footer-social-btn" aria-label="Instagram">📸</a><a
+                        href="#" class="footer-social-btn" aria-label="Facebook">📘</a><a href="#"
+                        class="footer-social-btn" aria-label="WhatsApp">💬</a></div>
+            </div>
+            <div class="footer-col">
+                <h4>استكشف</h4>
+                <ul>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="facilities.html">المرافق</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="packages.html">الباقات</a></li>
+                    <li><a href="gallery.html">المعرض</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="advice.html">نصائح للحيوانات الأليفة</a></li>
+                    <li><a href="reviews.html">التقييمات</a></li>
+                    <li><a href="location.html">الموقع</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="tel:+85212345678">+852 1234 5678</a></li>
+                    <li><a href="mailto:hello@lovinghomes.hk">hello@lovinghomes.hk</a></li>
+                    <li><a href="location.html">ساي كونغ، هونغ كونغ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom section-wide" style="max-width:1400px;margin:0 auto;"><span>&copy; 2025 Loving Homes
+                Ltd.</span><span>صُنع بحب ❤️ من أجل الكلاب</span></div>
+    </footer>
+    <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+    <script src="main.js"></script>
+</body>
+
+</html>
